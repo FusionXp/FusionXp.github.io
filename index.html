@@ -697,6 +697,295 @@
       color: #0b0b14;
     }
 
+    .servicios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .servicio {
+      background: #13131f;
+      border: 2px solid #2a2a44;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s;
+    }
+
+    .servicio:hover {
+      border-color: #00f0ff;
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+    }
+
+    .servicio .icono {
+      font-size: 36px;
+    }
+
+    .servicio .jp-mini {
+      font-size: 12px;
+      color: #ff2e63;
+      letter-spacing: 3px;
+      margin-top: 10px;
+    }
+
+    .servicio h3 {
+      color: #00f0ff;
+      margin: 6px 0 12px;
+    }
+
+    .servicio p {
+      font-size: 14px;
+      color: #c8c8dc;
+      margin-bottom: 16px;
+    }
+
+    .servicio ul {
+      list-style: none;
+      font-size: 13px;
+      color: #a0a0c0;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .servicio li {
+      margin-bottom: 6px;
+    }
+
+    .servicio li::before {
+      content: "▸ ";
+      color: #ff2e63;
+    }
+
+    .servicio .btn {
+      text-align: center;
+    }
+
+    .pasos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .paso-servicio b {
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      line-height: 44px;
+      border: 2px solid #ff2e63;
+      color: #ff2e63;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .paso-servicio h4 {
+      color: #e6e6f0;
+      margin-bottom: 4px;
+    }
+
+    .paso-servicio p {
+      font-size: 13px;
+      color: #a0a0c0;
+    }
+
+    .cotiza {
+      margin-bottom: 50px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(255, 46, 99, 0.08));
+      border: 2px dashed #00f0ff;
+      padding: 40px 20px;
+    }
+
+    .cotiza h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 16px;
+      color: #00f0ff;
+      line-height: 1.6;
+    }
+
+    .cotiza p {
+      color: #c8c8dc;
+      margin-top: 14px;
+    }
+
+    button.btn {
+      background: none;
+      cursor: pointer;
+    }
+
+    .ventana {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 12, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .ventana.abierta {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ventana-caja {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #13131f;
+      border: 2px solid #00f0ff;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.3), 10px 10px 0 #ff2e63;
+      padding: 36px 30px 30px;
+      text-align: center;
+      transform: scale(0.85) translateY(30px);
+      transition: transform 0.3s;
+    }
+
+    .ventana.abierta .ventana-caja {
+      transform: scale(1) translateY(0);
+    }
+
+    .ventana-caja .jp-titulo {
+      display: block;
+      font-size: 13px;
+      color: #ff2e63;
+      letter-spacing: 6px;
+    }
+
+    .ventana-caja h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 18px;
+      color: #00f0ff;
+      margin: 10px 0;
+    }
+
+    .ventana-texto {
+      color: #c8c8dc;
+      margin-bottom: 24px;
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: 2px solid #2a2a44;
+      color: #a0a0c0;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cerrar:hover {
+      border-color: #ff2e63;
+      color: #ff2e63;
+    }
+
+    body.sin-scroll {
+      overflow: hidden;
+    }
+
+    .formulario {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .campos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .formulario input,
+    .formulario select,
+    .formulario textarea {
+      width: 100%;
+      background: #0b0b14;
+      border: 2px solid #2a2a44;
+      color: #e6e6f0;
+      padding: 12px 14px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .formulario input:focus,
+    .formulario select:focus,
+    .formulario textarea:focus {
+      border-color: #00f0ff;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+    }
+
+    .formulario textarea {
+      resize: vertical;
+      margin-bottom: 20px;
+    }
+
+    .formulario button {
+      display: block;
+      margin: 0 auto;
+      background: none;
+      cursor: pointer;
+    }
+
+    .formulario .trampa {
+      display: none;
+    }
+
+    .correo-visible {
+      font-size: 13px;
+      margin-top: 24px !important;
+      margin-bottom: 0 !important;
+      color: #a0a0c0 !important;
+    }
+
+    .correo-visible a {
+      color: #00f0ff;
+    }
+
+    .gracias {
+      display: none;
+      max-width: 640px;
+      margin: 0 auto 20px;
+      padding: 14px;
+      border: 2px solid #00f0ff;
+      color: #00f0ff;
+      font-weight: 700;
+    }
+
+    .gracias.mostrar {
+      display: block;
+    }
+
+    @media (max-width: 700px) {
+      .pasos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cotiza h3 {
+        font-size: 12px;
+      }
+
+      .campos {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 700px) {
       nav,
       nav.con-fondo {
@@ -756,6 +1045,7 @@
       <li><a href="#historia">Historia</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
       <li><a href="#camino">Camino</a></li>
       <li><a href="#suenos">Sueños</a></li>
       <li><a href="#contacto">Contacto</a></li>
@@ -895,6 +1185,101 @@
     </div>
   </section>
 
+  <section id="servicios">
+    <div class="titulo oculto">
+      <span class="jp-titulo">仕事</span>
+      <h2>Servicios</h2>
+    </div>
+    <div class="cotiza oculto">
+      <h3>¿Tienes un negocio?</h3>
+      <p>Cotiza gratis y sin compromiso. Te respondo lo antes posible.</p>
+    </div>
+
+    <div class="servicios">
+
+      <div class="servicio oculto">
+        <div class="icono">📱</div>
+        <span class="jp-mini">アプリ</span>
+        <h3>App de pedidos</h3>
+        <p>Una app Android para que tus clientes vean tu menú y hagan pedidos fácil.</p>
+        <ul>
+          <li>Menú con fotos y precios</li>
+          <li>Carrito de compras</li>
+          <li>Pedido directo a tu negocio</li>
+          <li>Ideal para restaurantes y pastelerías</li>
+        </ul>
+        <button class="btn" onclick="abrirVentana('App de pedidos')">Cotizar</button>
+      </div>
+
+      <div class="servicio oculto" style="transition-delay: 0.1s">
+        <div class="icono">🌐</div>
+        <span class="jp-mini">ウェブ</span>
+        <h3>Página web</h3>
+        <p>Tu negocio en internet, que se vea bien en celular y en computadora.</p>
+        <ul>
+          <li>Menú o catálogo</li>
+          <li>Fotos, horarios y ubicación</li>
+          <li>Botón de contacto</li>
+          <li>Funciona en iPhone y Android</li>
+        </ul>
+        <button class="btn" onclick="abrirVentana('Página web')">Cotizar</button>
+      </div>
+
+      <div class="servicio oculto" style="transition-delay: 0.2s">
+        <div class="icono">🎨</div>
+        <span class="jp-mini">デザイン</span>
+        <h3>Logo y publicidad</h3>
+        <p>Diseños para que tu marca llame la atención en redes y en tu local.</p>
+        <ul>
+          <li>Logos</li>
+          <li>Posts para redes sociales</li>
+          <li>Flyers y banners</li>
+          <li>Hechos en Photoshop e Illustrator</li>
+        </ul>
+        <button class="btn" onclick="abrirVentana('Logo y publicidad')">Cotizar</button>
+      </div>
+
+      <div class="servicio oculto" style="transition-delay: 0.3s">
+        <div class="icono">🎮</div>
+        <span class="jp-mini">ゲーム</span>
+        <h3>Juegos y páginas a medida</h3>
+        <p>¿Tienes una idea diferente? La creamos juntos desde cero.</p>
+        <ul>
+          <li>Juegos 2D o 3D</li>
+          <li>Páginas personales o portafolios</li>
+          <li>Proyectos para eventos</li>
+          <li>Lo que se te ocurra</li>
+        </ul>
+        <button class="btn" onclick="abrirVentana('Juego o página a medida')">Cotizar</button>
+      </div>
+
+    </div>
+
+    <div class="pasos">
+      <div class="paso-servicio oculto">
+        <b>1</b>
+        <h4>Escríbeme</h4>
+        <p>Cuéntame tu idea o tu negocio.</p>
+      </div>
+      <div class="paso-servicio oculto" style="transition-delay: 0.1s">
+        <b>2</b>
+        <h4>Diseño</h4>
+        <p>Te muestro cómo se verá.</p>
+      </div>
+      <div class="paso-servicio oculto" style="transition-delay: 0.2s">
+        <b>3</b>
+        <h4>Lo creo</h4>
+        <p>Programo y te muestro avances.</p>
+      </div>
+      <div class="paso-servicio oculto" style="transition-delay: 0.3s">
+        <b>4</b>
+        <h4>Entrega</h4>
+        <p>Listo para usar con tus clientes.</p>
+      </div>
+    </div>
+
+  </section>
+
   <section id="camino">
     <div class="titulo oculto">
       <span class="jp-titulo">道</span>
@@ -961,6 +1346,41 @@
     </div>
   </section>
 
+  <div class="ventana" id="ventana" onclick="cerrarAfuera(event)">
+    <div class="ventana-caja">
+      <button class="cerrar" onclick="cerrarVentana()">✕</button>
+      <span class="jp-titulo">見積もり</span>
+      <h3>Cotiza gratis</h3>
+      <p class="ventana-texto">Cuéntame qué necesitas y te respondo lo antes posible.</p>
+
+      <div class="gracias" id="gracias">¡Mensaje enviado! Te responderé pronto (^_^)/</div>
+
+      <form class="formulario" action="https://formsubmit.co/joelandres708@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nueva cotización desde tu portafolio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://fusionxp.github.io/?enviado=si">
+        <input type="text" name="_honey" class="trampa">
+
+        <div class="campos">
+          <input type="text" name="Nombre" placeholder="Tu nombre" required>
+          <input type="email" name="email" placeholder="Tu correo" required>
+          <input type="text" name="Negocio" placeholder="Nombre de tu negocio (opcional)">
+          <select name="Servicio" id="servicio" required>
+            <option value="">¿Qué necesitas?</option>
+            <option>App de pedidos</option>
+            <option>Página web</option>
+            <option>Logo y publicidad</option>
+            <option>Juego o página a medida</option>
+          </select>
+        </div>
+        <textarea name="Mensaje" rows="5" placeholder="Cuéntame tu idea" required></textarea>
+        <button type="submit" class="btn rosa">Cotiza gratis</button>
+      </form>
+
+      <p class="correo-visible">O escríbeme directo a <a href="mailto:joelandres708@gmail.com">joelandres708@gmail.com</a></p>
+    </div>
+  </div>
+
   <footer>
     © 2026 Joel Serrano · FusionXp · Hecho con sueños de Japón 🇯🇵
   </footer>
@@ -968,6 +1388,34 @@
   <button id="arriba" onclick="window.scrollTo(0, 0)">▲</button>
 
   <script>
+    function abrirVentana(servicio) {
+      document.getElementById("servicio").value = servicio;
+      document.getElementById("ventana").classList.add("abierta");
+      document.body.classList.add("sin-scroll");
+    }
+
+    function cerrarVentana() {
+      document.getElementById("ventana").classList.remove("abierta");
+      document.body.classList.remove("sin-scroll");
+    }
+
+    function cerrarAfuera(evento) {
+      if (evento.target.id == "ventana") {
+        cerrarVentana();
+      }
+    }
+
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key == "Escape") {
+        cerrarVentana();
+      }
+    });
+
+    if (window.location.search.includes("enviado=si")) {
+      document.getElementById("gracias").classList.add("mostrar");
+      abrirVentana("");
+    }
+
     function voltear(tarjeta) {
       tarjeta.classList.toggle("volteada");
     }
