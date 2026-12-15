@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://fusionxp.github.io/img/preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -74,7 +74,7 @@
     }
 
     .logo {
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 14px;
       color: #00f0ff;
     }
@@ -112,6 +112,41 @@
 
     nav ul a:hover::after {
       width: 100%;
+    }
+
+    #boton-idioma {
+      background: none;
+      border: 2px solid #ff2e63;
+      color: #ff2e63;
+      padding: 8px 12px;
+      font-family: 'DotGothic16', 'Press Start 2P', monospace;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #boton-idioma:hover {
+      background: #ff2e63;
+      color: #0b0b14;
+      box-shadow: 0 0 14px #ff2e63;
+    }
+
+    body.japones {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    body.japones .titulo h2 {
+      font-family: 'DotGothic16', monospace;
+      font-size: 30px;
+    }
+
+    .hero h1 span {
+      white-space: nowrap;
+    }
+
+    body.japones .titulo .jp-titulo {
+      letter-spacing: 3px;
+      font-style: italic;
     }
 
     .hero {
@@ -194,7 +229,7 @@
     }
 
     .hero p.saludo {
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 12px;
       color: #ff2e63;
       margin-bottom: 20px;
@@ -261,7 +296,7 @@
     .btn {
       display: inline-block;
       padding: 12px 26px;
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 11px;
       border: 2px solid #00f0ff;
       color: #00f0ff;
@@ -318,7 +353,7 @@
     }
 
     .titulo h2 {
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 22px;
       color: #00f0ff;
       margin-top: 10px;
@@ -358,7 +393,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 40px;
       color: #00f0ff;
       animation: flotar 4s ease-in-out infinite;
@@ -394,7 +429,7 @@
 
     .numero b {
       display: block;
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 28px;
       color: #00f0ff;
       margin-bottom: 10px;
@@ -418,7 +453,7 @@
 
     .habilidad .nombre span {
       color: #ff2e63;
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 10px;
     }
 
@@ -525,7 +560,7 @@
     }
 
     .atras h3 {
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 13px;
       color: #00f0ff;
       margin-bottom: 16px;
@@ -555,7 +590,7 @@
     .pronto {
       display: inline-block;
       padding: 12px 26px;
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 11px;
       border: 2px dashed #a0a0c0;
       color: #a0a0c0;
@@ -588,7 +623,7 @@
     }
 
     .paso .nivel {
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 10px;
       color: #ff2e63;
     }
@@ -781,7 +816,7 @@
       line-height: 44px;
       border: 2px solid #ff2e63;
       color: #ff2e63;
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 14px;
       margin-bottom: 12px;
     }
@@ -805,7 +840,7 @@
     }
 
     .cotiza h3 {
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 16px;
       color: #00f0ff;
       line-height: 1.6;
@@ -868,7 +903,7 @@
     }
 
     .ventana-caja h3 {
-      font-family: 'Press Start 2P', monospace;
+      font-family: 'Press Start 2P', 'DotGothic16', monospace;
       font-size: 18px;
       color: #00f0ff;
       margin: 10px 0;
@@ -1005,6 +1040,10 @@
         font-size: 40px;
       }
 
+      body.japones .hero h1 {
+        font-size: 26px;
+      }
+
       .kanji-lado {
         display: none;
       }
@@ -1047,15 +1086,16 @@
   <nav id="menu">
     <div class="logo">Fusion<span>Xp</span></div>
     <ul>
-      <li><a href="#historia">Historia</a></li>
-      <li><a href="#habilidades">Habilidades</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#camino">Camino</a></li>
-      <li><a href="#suenos">Sueños</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-      <li><a href="devlog/">Devlog</a></li>
+      <li><a href="#historia" data-jp="物語">Historia</a></li>
+      <li><a href="#habilidades" data-jp="スキル">Habilidades</a></li>
+      <li><a href="#proyectos" data-jp="作品">Proyectos</a></li>
+      <li><a href="#servicios" data-jp="サービス">Servicios</a></li>
+      <li><a href="#camino" data-jp="歩み">Camino</a></li>
+      <li><a href="#suenos" data-jp="夢">Sueños</a></li>
+      <li><a href="#contacto" data-jp="連絡">Contacto</a></li>
+      <li><a href="devlog/" data-jp="開発日誌">Devlog</a></li>
     </ul>
+    <button id="boton-idioma" onclick="cambiarIdioma()">日本語</button>
   </nav>
 
   <header class="hero" id="inicio">
@@ -1063,42 +1103,42 @@
     <div class="rejilla"></div>
     <div class="kanji-lado">創造し続ける</div>
     <p class="saludo">&gt; PLAYER 1 READY</p>
-    <h1>Hola, soy <span>Joel</span></h1>
+    <h1 data-jp="こんにちは、&lt;span&gt;ジョエル&lt;/span&gt;です">Hola, soy <span>Joel</span></h1>
     <p class="subtitulo"><span id="texto"></span><span class="cursor">_</span></p>
-    <p class="jp">ものを作るのが大好きです</p>
+    <p class="jp" data-jp="mono o tsukuru no ga daisuki desu">ものを作るのが大好きです</p>
     <div class="botones">
-      <a href="#proyectos" class="btn">Ver proyectos</a>
-      <a href="#contacto" class="btn rosa">Contacto</a>
+      <a href="#proyectos" class="btn" data-jp="作品を見る">Ver proyectos</a>
+      <a href="#contacto" class="btn rosa" data-jp="連絡">Contacto</a>
     </div>
     <a href="#historia" class="bajar">▼</a>
   </header>
 
   <section id="historia">
     <div class="titulo oculto">
-      <span class="jp-titulo">物語</span>
-      <h2>Mi historia</h2>
+      <span class="jp-titulo" data-jp="monogatari">物語</span>
+      <h2 data-jp="私の物語">Mi historia</h2>
     </div>
     <div class="historia">
       <div class="oculto izq">
         <div class="avatar"></div>
       </div>
       <div class="oculto der">
-        <p>Me llamo <strong>Joel Andrés Serrano Ojeda</strong>, tengo 23 años y soy estudiante universitario.</p>
-        <p>Siempre me gustaron los videojuegos, y un día dejé de solo jugarlos y empecé a querer crearlos. Aprendí Java, después me lancé con Android Studio y terminé mi primera app de verdad para un negocio real.</p>
-        <p>Luego llegaron los juegos: con un amigo fundamos un pequeño estudio y empecé un juego de terror en Godot que ya va por su cuarta beta. Cada proyecto me enseña algo nuevo, y eso es lo que más me motiva.</p>
+        <p data-jp="私の名前は&lt;strong&gt;ジョエル・アンドレス・セラーノ・オヘダ&lt;/strong&gt;です。23歳の大学生です。">Me llamo <strong>Joel Andrés Serrano Ojeda</strong>, tengo 23 años y soy estudiante universitario.</p>
+        <p data-jp="昔からビデオゲームが大好きで、ある日、遊ぶだけではなく自分で作りたいと思うようになりました。Javaを学び、Android Studioに挑戦して、実際のお店のために初めてのアプリを完成させました。">Siempre me gustaron los videojuegos, y un día dejé de solo jugarlos y empecé a querer crearlos. Aprendí Java, después me lancé con Android Studio y terminé mi primera app de verdad para un negocio real.</p>
+        <p data-jp="それからゲーム作りが始まりました。友だちと小さなスタジオを作り、Godotでホラーゲームを作り始めて、もう4つ目のベータ版を公開しました。プロジェクトごとに新しいことを学べる、それが一番のモチベーションです。">Luego llegaron los juegos: con un amigo fundamos un pequeño estudio y empecé un juego de terror en Godot que ya va por su cuarta beta. Cada proyecto me enseña algo nuevo, y eso es lo que más me motiva.</p>
       </div>
     </div>
     <div class="numeros">
-      <div class="numero oculto"><b class="contador" data-fin="3">0</b><span>Proyectos creados</span></div>
-      <div class="numero oculto"><b class="contador" data-fin="4">0</b><span>Betas publicadas</span></div>
-      <div class="numero oculto"><b>∞</b><span>Ideas por crear</span></div>
+      <div class="numero oculto"><b class="contador" data-fin="3">0</b><span data-jp="作ったプロジェクト">Proyectos creados</span></div>
+      <div class="numero oculto"><b class="contador" data-fin="4">0</b><span data-jp="公開したベータ版">Betas publicadas</span></div>
+      <div class="numero oculto"><b>∞</b><span data-jp="これから作るアイデア">Ideas por crear</span></div>
     </div>
   </section>
 
   <section id="habilidades">
     <div class="titulo oculto">
-      <span class="jp-titulo">技術</span>
-      <h2>Habilidades</h2>
+      <span class="jp-titulo" data-jp="gijutsu">技術</span>
+      <h2 data-jp="スキル">Habilidades</h2>
     </div>
     <div class="oculto">
       <div class="habilidad">
@@ -1118,7 +1158,7 @@
         <div class="fondo-barra"><div class="relleno" data-ancho="60%"></div></div>
       </div>
       <div class="habilidad">
-        <div class="nombre">Pixel art y diseño <span>LV 5</span></div>
+        <div class="nombre" data-jp="ドット絵とデザイン &lt;span&gt;LV 5&lt;/span&gt;">Pixel art y diseño <span>LV 5</span></div>
         <div class="fondo-barra"><div class="relleno" data-ancho="50%"></div></div>
       </div>
     </div>
@@ -1126,8 +1166,8 @@
 
   <section id="proyectos">
     <div class="titulo oculto">
-      <span class="jp-titulo">作品</span>
-      <h2>Mis proyectos</h2>
+      <span class="jp-titulo" data-jp="sakuhin">作品</span>
+      <h2 data-jp="私の作品">Mis proyectos</h2>
     </div>
     <div class="proyectos">
 
@@ -1135,17 +1175,17 @@
         <div class="tarjeta-dentro">
           <div class="frente cakes">
             <h3>Tradición Gourmet</h3>
-            <span>App de pedidos · Android y Web</span>
+            <span data-jp="注文アプリ · Android と Web">App de pedidos · Android y Web</span>
           </div>
           <div class="atras">
             <h3>Tradición Gourmet</h3>
-            <p>Mi primera app terminada. Sirve para pedir cakes de banana con carrito, elegir el pago y enviar el pedido directo al WhatsApp del negocio.</p>
+            <p data-jp="初めて完成させたアプリです。カートでバナナケーキを選び、支払い方法を決めて、お店のWhatsAppに直接注文を送れます。">Mi primera app terminada. Sirve para pedir cakes de banana con carrito, elegir el pago y enviar el pedido directo al WhatsApp del negocio.</p>
             <div class="etiquetas">
               <span>Java</span>
               <span>Android Studio</span>
               <span>HTML/CSS/JS</span>
             </div>
-            <a href="https://fusionxp.github.io/tradiciongourmet/" target="_blank" class="btn">Ver página</a>
+            <a href="https://fusionxp.github.io/tradiciongourmet/" target="_blank" class="btn" data-jp="ページを見る">Ver página</a>
           </div>
         </div>
       </div>
@@ -1154,17 +1194,17 @@
         <div class="tarjeta-dentro">
           <div class="frente backrooms">
             <h3>Backrooms</h3>
-            <span>Juego 3D de terror · PC</span>
+            <span data-jp="3Dホラーゲーム · PC">Juego 3D de terror · PC</span>
           </div>
           <div class="atras">
             <h3>Backrooms</h3>
-            <p>Juego de terror en 3D con puzzles, tensión y sonido envolvente. Gratis y en beta, con niveles como las Piscinas y Luces Apagadas.</p>
+            <p data-jp="パズルと緊張感、そして包みこむようなサウンドが特徴の3Dホラーゲーム。無料のベータ版で、「プール」や「消灯」などのレベルがあります。">Juego de terror en 3D con puzzles, tensión y sonido envolvente. Gratis y en beta, con niveles como las Piscinas y Luces Apagadas.</p>
             <div class="etiquetas">
               <span>Godot 4</span>
               <span>3D</span>
               <span>Beta 0.4</span>
             </div>
-            <a href="https://fusionxp.github.io/Backrooms/" target="_blank" class="btn">Ver página</a>
+            <a href="https://fusionxp.github.io/Backrooms/" target="_blank" class="btn" data-jp="ページを見る">Ver página</a>
           </div>
         </div>
       </div>
@@ -1173,17 +1213,17 @@
         <div class="tarjeta-dentro">
           <div class="frente kotoba">
             <h3>Kotoba no Mura</h3>
-            <span>言葉の村 · Juego pixel art</span>
+            <span data-jp="言葉の村 · ドット絵ゲーム">言葉の村 · Juego pixel art</span>
           </div>
           <div class="atras">
             <h3>Kotoba no Mura</h3>
-            <p>Un juego tranquilo en pixel art, estilo granja, para aprender japonés hablando con los aldeanos y conociendo sus historias.</p>
+            <p data-jp="村人と話して、その物語を知りながら日本語を学べる、のんびりした牧場風のドット絵ゲーム。">Un juego tranquilo en pixel art, estilo granja, para aprender japonés hablando con los aldeanos y conociendo sus historias.</p>
             <div class="etiquetas">
-              <span>Pixel art</span>
+              <span data-jp="ドット絵">Pixel art</span>
               <span>Web</span>
-              <span>Japonés</span>
+              <span data-jp="日本語">Japonés</span>
             </div>
-            <span class="pronto">Próximamente</span>
+            <span class="pronto" data-jp="近日公開">Próximamente</span>
           </div>
         </div>
       </div>
@@ -1193,70 +1233,70 @@
 
   <section id="servicios">
     <div class="titulo oculto">
-      <span class="jp-titulo">仕事</span>
-      <h2>Servicios</h2>
+      <span class="jp-titulo" data-jp="shigoto">仕事</span>
+      <h2 data-jp="サービス">Servicios</h2>
     </div>
     <div class="cotiza oculto">
-      <h3>¿Tienes un negocio?</h3>
-      <p>Cotiza gratis y sin compromiso. Te respondo lo antes posible.</p>
+      <h3 data-jp="お店をお持ちですか？">¿Tienes un negocio?</h3>
+      <p data-jp="見積もりは無料です。気軽にどうぞ。できるだけ早く返信します。">Cotiza gratis y sin compromiso. Te respondo lo antes posible.</p>
     </div>
 
     <div class="servicios">
 
       <div class="servicio oculto">
         <div class="icono">📱</div>
-        <span class="jp-mini">アプリ</span>
-        <h3>App de pedidos</h3>
-        <p>Una app Android para que tus clientes vean tu menú y hagan pedidos fácil.</p>
+        <span class="jp-mini" data-jp="apuri">アプリ</span>
+        <h3 data-jp="注文アプリ">App de pedidos</h3>
+        <p data-jp="お客さんがメニューを見て、かんたんに注文できるAndroidアプリ。">Una app Android para que tus clientes vean tu menú y hagan pedidos fácil.</p>
         <ul>
-          <li>Menú con fotos y precios</li>
-          <li>Carrito de compras</li>
-          <li>Pedido directo a tu negocio</li>
-          <li>Ideal para restaurantes y pastelerías</li>
+          <li data-jp="写真と値段つきのメニュー">Menú con fotos y precios</li>
+          <li data-jp="ショッピングカート">Carrito de compras</li>
+          <li data-jp="お店に直接注文が届く">Pedido directo a tu negocio</li>
+          <li data-jp="レストランやケーキ屋さんにぴったり">Ideal para restaurantes y pastelerías</li>
         </ul>
-        <button class="btn" onclick="abrirVentana('App de pedidos')">Cotizar</button>
+        <button class="btn" onclick="abrirVentana('App de pedidos')" data-jp="見積もり">Cotizar</button>
       </div>
 
       <div class="servicio oculto" style="transition-delay: 0.1s">
         <div class="icono">🌐</div>
-        <span class="jp-mini">ウェブ</span>
-        <h3>Página web</h3>
-        <p>Tu negocio en internet, que se vea bien en celular y en computadora.</p>
+        <span class="jp-mini" data-jp="webu">ウェブ</span>
+        <h3 data-jp="ウェブサイト">Página web</h3>
+        <p data-jp="スマホでもパソコンでもきれいに見える、お店のホームページ。">Tu negocio en internet, que se vea bien en celular y en computadora.</p>
         <ul>
-          <li>Menú o catálogo</li>
-          <li>Fotos, horarios y ubicación</li>
-          <li>Botón de contacto</li>
-          <li>Funciona en iPhone y Android</li>
+          <li data-jp="メニューやカタログ">Menú o catálogo</li>
+          <li data-jp="写真、営業時間、場所">Fotos, horarios y ubicación</li>
+          <li data-jp="連絡ボタン">Botón de contacto</li>
+          <li data-jp="iPhoneでもAndroidでも使える">Funciona en iPhone y Android</li>
         </ul>
-        <button class="btn" onclick="abrirVentana('Página web')">Cotizar</button>
+        <button class="btn" onclick="abrirVentana('Página web')" data-jp="見積もり">Cotizar</button>
       </div>
 
       <div class="servicio oculto" style="transition-delay: 0.2s">
         <div class="icono">🎨</div>
-        <span class="jp-mini">デザイン</span>
-        <h3>Logo y publicidad</h3>
-        <p>Diseños para que tu marca llame la atención en redes y en tu local.</p>
+        <span class="jp-mini" data-jp="dezain">デザイン</span>
+        <h3 data-jp="ロゴと広告">Logo y publicidad</h3>
+        <p data-jp="SNSやお店で目立つ、ブランドのためのデザイン。">Diseños para que tu marca llame la atención en redes y en tu local.</p>
         <ul>
-          <li>Logos</li>
-          <li>Posts para redes sociales</li>
-          <li>Flyers y banners</li>
-          <li>Hechos en Photoshop e Illustrator</li>
+          <li data-jp="ロゴ">Logos</li>
+          <li data-jp="SNS用の投稿画像">Posts para redes sociales</li>
+          <li data-jp="チラシとバナー">Flyers y banners</li>
+          <li data-jp="PhotoshopとIllustratorで制作">Hechos en Photoshop e Illustrator</li>
         </ul>
-        <button class="btn" onclick="abrirVentana('Logo y publicidad')">Cotizar</button>
+        <button class="btn" onclick="abrirVentana('Logo y publicidad')" data-jp="見積もり">Cotizar</button>
       </div>
 
       <div class="servicio oculto" style="transition-delay: 0.3s">
         <div class="icono">🎮</div>
-        <span class="jp-mini">ゲーム</span>
-        <h3>Juegos y páginas a medida</h3>
-        <p>¿Tienes una idea diferente? La creamos juntos desde cero.</p>
+        <span class="jp-mini" data-jp="gēmu">ゲーム</span>
+        <h3 data-jp="オーダーメイドのゲームとページ">Juegos y páginas a medida</h3>
+        <p data-jp="ちょっと変わったアイデアがありますか？ゼロから一緒に作りましょう。">¿Tienes una idea diferente? La creamos juntos desde cero.</p>
         <ul>
-          <li>Juegos 2D o 3D</li>
-          <li>Páginas personales o portafolios</li>
-          <li>Proyectos para eventos</li>
-          <li>Lo que se te ocurra</li>
+          <li data-jp="2Dや3Dのゲーム">Juegos 2D o 3D</li>
+          <li data-jp="個人ページやポートフォリオ">Páginas personales o portafolios</li>
+          <li data-jp="イベント用のプロジェクト">Proyectos para eventos</li>
+          <li data-jp="思いついたものなら何でも">Lo que se te ocurra</li>
         </ul>
-        <button class="btn" onclick="abrirVentana('Juego o página a medida')">Cotizar</button>
+        <button class="btn" onclick="abrirVentana('Juego o página a medida')" data-jp="見積もり">Cotizar</button>
       </div>
 
     </div>
@@ -1264,23 +1304,23 @@
     <div class="pasos">
       <div class="paso-servicio oculto">
         <b>1</b>
-        <h4>Escríbeme</h4>
-        <p>Cuéntame tu idea o tu negocio.</p>
+        <h4 data-jp="連絡する">Escríbeme</h4>
+        <p data-jp="アイデアやお店のことを教えてください。">Cuéntame tu idea o tu negocio.</p>
       </div>
       <div class="paso-servicio oculto" style="transition-delay: 0.1s">
         <b>2</b>
-        <h4>Diseño</h4>
-        <p>Te muestro cómo se verá.</p>
+        <h4 data-jp="デザイン">Diseño</h4>
+        <p data-jp="完成イメージをお見せします。">Te muestro cómo se verá.</p>
       </div>
       <div class="paso-servicio oculto" style="transition-delay: 0.2s">
         <b>3</b>
-        <h4>Lo creo</h4>
-        <p>Programo y te muestro avances.</p>
+        <h4 data-jp="制作">Lo creo</h4>
+        <p data-jp="プログラムを作り、進み具合を見せます。">Programo y te muestro avances.</p>
       </div>
       <div class="paso-servicio oculto" style="transition-delay: 0.3s">
         <b>4</b>
-        <h4>Entrega</h4>
-        <p>Listo para usar con tus clientes.</p>
+        <h4 data-jp="納品">Entrega</h4>
+        <p data-jp="すぐにお客さんに使ってもらえます。">Listo para usar con tus clientes.</p>
       </div>
     </div>
 
@@ -1288,69 +1328,69 @@
 
   <section id="camino">
     <div class="titulo oculto">
-      <span class="jp-titulo">道</span>
-      <h2>Mi camino</h2>
+      <span class="jp-titulo" data-jp="michi">道</span>
+      <h2 data-jp="私の歩み">Mi camino</h2>
     </div>
     <div class="linea-tiempo">
       <div class="paso oculto izq">
-        <span class="nivel">NIVEL 1</span>
-        <h3>Primeras líneas de código</h3>
-        <p>Empecé con Java haciendo programas de consola con menús, árboles y grafos.</p>
+        <span class="nivel" data-jp="レベル 1">NIVEL 1</span>
+        <h3 data-jp="初めてのコード">Primeras líneas de código</h3>
+        <p data-jp="Javaで、メニューや木構造、グラフを使ったコンソールプログラムから始めました。">Empecé con Java haciendo programas de consola con menús, árboles y grafos.</p>
       </div>
       <div class="paso oculto izq">
-        <span class="nivel">NIVEL 2</span>
-        <h3>Mi primera app</h3>
-        <p>Terminé Tradición Gourmet en Android y luego hice su versión web para que todos pudieran usarla.</p>
+        <span class="nivel" data-jp="レベル 2">NIVEL 2</span>
+        <h3 data-jp="初めてのアプリ">Mi primera app</h3>
+        <p data-jp="AndroidでTradición Gourmetを完成させ、そのあと誰でも使えるようにウェブ版も作りました。">Terminé Tradición Gourmet en Android y luego hice su versión web para que todos pudieran usarla.</p>
       </div>
       <div class="paso oculto izq">
-        <span class="nivel">NIVEL 3</span>
-        <h3>Creando juegos</h3>
-        <p>Con mi amigo fundamos nuestro estudio y publiqué varias betas de Backrooms en Godot.</p>
+        <span class="nivel" data-jp="レベル 3">NIVEL 3</span>
+        <h3 data-jp="ゲーム作り">Creando juegos</h3>
+        <p data-jp="友だちとスタジオを立ち上げ、GodotでBackroomsのベータ版をいくつか公開しました。">Con mi amigo fundamos nuestro estudio y publiqué varias betas de Backrooms en Godot.</p>
       </div>
       <div class="paso oculto izq">
-        <span class="nivel">NIVEL 4 · EN PROGRESO</span>
+        <span class="nivel" data-jp="レベル 4 · 進行中">NIVEL 4 · EN PROGRESO</span>
         <h3>Kotoba no Mura</h3>
-        <p>Ahora estoy creando un juego para aprender japonés mientras yo también lo aprendo.</p>
+        <p data-jp="自分も日本語を勉強しながら、日本語を学べるゲームを作っています。">Ahora estoy creando un juego para aprender japonés mientras yo también lo aprendo.</p>
       </div>
     </div>
     <div class="ver-devlog oculto">
-      <a href="devlog/" class="btn rosa">Leer mi devlog</a>
+      <a href="devlog/" class="btn rosa" data-jp="開発日誌を読む">Leer mi devlog</a>
     </div>
   </section>
 
   <section id="suenos">
     <div class="titulo oculto">
-      <span class="jp-titulo">夢</span>
-      <h2>Mis sueños</h2>
+      <span class="jp-titulo" data-jp="yume">夢</span>
+      <h2 data-jp="私の夢">Mis sueños</h2>
     </div>
     <div class="suenos">
       <div class="sueno oculto">
         <div class="icono">🎮</div>
-        <h3>Seguir creando juegos</h3>
-        <p>Quiero que nuestro estudio siga publicando juegos, cada uno mejor que el anterior, y algún día llegar a Steam.</p>
+        <h3 data-jp="ゲームを作り続ける">Seguir creando juegos</h3>
+        <p data-jp="私たちのスタジオで、前よりも良いゲームを出し続けて、いつかSteamで公開したいです。">Quiero que nuestro estudio siga publicando juegos, cada uno mejor que el anterior, y algún día llegar a Steam.</p>
       </div>
       <div class="sueno oculto" style="transition-delay: 0.15s">
         <div class="icono">🗾</div>
-        <h3>Vivir en Japón</h3>
-        <p>Mi meta es vivir en un pueblo tranquilo de Japón, en una casita con jardín, y por eso estoy aprendiendo japonés desde cero.</p>
+        <h3 data-jp="日本に住む">Vivir en Japón</h3>
+        <p data-jp="日本の静かな村で、庭のある小さな家に住むのが目標です。だから日本語をゼロから勉強しています。">Mi meta es vivir en un pueblo tranquilo de Japón, en una casita con jardín, y por eso estoy aprendiendo japonés desde cero.</p>
       </div>
       <div class="sueno oculto" style="transition-delay: 0.3s">
         <div class="icono">💻</div>
-        <h3>Trabajar remoto</h3>
-        <p>Quiero vivir de lo que me gusta: programar apps, páginas y juegos desde cualquier lugar del mundo.</p>
+        <h3 data-jp="リモートで働く">Trabajar remoto</h3>
+        <p data-jp="好きなことで生きていきたい。世界のどこからでも、アプリやウェブサイト、ゲームを作りたいです。">Quiero vivir de lo que me gusta: programar apps, páginas y juegos desde cualquier lugar del mundo.</p>
       </div>
     </div>
-    <p class="frase oculto">"Nunca dejar de creer."<span>信じ続ける</span></p>
+    <p class="frase oculto" data-jp="「信じ続ける」&lt;span&gt;shinji tsuzukeru · Nunca dejar de creer&lt;/span&gt;">"Nunca dejar de creer."<span>信じ続ける</span></p>
   </section>
 
   <section id="contacto" class="contacto">
     <div class="titulo oculto">
-      <span class="jp-titulo">連絡</span>
-      <h2>Contacto</h2>
+      <span class="jp-titulo" data-jp="renraku">連絡</span>
+      <h2 data-jp="連絡">Contacto</h2>
     </div>
-    <p class="oculto">¿Tienes una idea, un proyecto o quieres una app para tu negocio? Escríbeme.</p>
+    <p class="oculto" data-jp="アイデアやプロジェクト、お店のアプリのご相談など、気軽に連絡してください。">¿Tienes una idea, un proyecto o quieres una app para tu negocio? Escríbeme.</p>
     <div class="botones oculto">
-      <a href="mailto:joelandres708@gmail.com" class="btn">Correo</a>
+      <a href="mailto:joelandres708@gmail.com" class="btn" data-jp="メール">Correo</a>
       <a href="https://github.com/FusionXp" target="_blank" class="btn rosa">GitHub</a>
     </div>
   </section>
@@ -1358,11 +1398,11 @@
   <div class="ventana" id="ventana" onclick="cerrarAfuera(event)">
     <div class="ventana-caja">
       <button class="cerrar" onclick="cerrarVentana()">✕</button>
-      <span class="jp-titulo">見積もり</span>
-      <h3>Cotiza gratis</h3>
-      <p class="ventana-texto">Cuéntame qué necesitas y te respondo lo antes posible.</p>
+      <span class="jp-titulo" data-jp="mitsumori">見積もり</span>
+      <h3 data-jp="無料見積もり">Cotiza gratis</h3>
+      <p class="ventana-texto" data-jp="必要なことを教えてください。できるだけ早く返信します。">Cuéntame qué necesitas y te respondo lo antes posible.</p>
 
-      <div class="gracias" id="gracias">¡Mensaje enviado! Te responderé pronto (^_^)/</div>
+      <div class="gracias" id="gracias" data-jp="メッセージを送信しました！すぐに返信します (^_^)/">¡Mensaje enviado! Te responderé pronto (^_^)/</div>
 
       <form class="formulario" action="https://formsubmit.co/joelandres708@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Nueva cotización desde tu portafolio">
@@ -1371,26 +1411,26 @@
         <input type="text" name="_honey" class="trampa">
 
         <div class="campos">
-          <input type="text" name="Nombre" placeholder="Tu nombre" required>
-          <input type="email" name="email" placeholder="Tu correo" required>
-          <input type="text" name="Negocio" placeholder="Nombre de tu negocio (opcional)">
+          <input type="text" name="Nombre" placeholder="Tu nombre" data-jp-ph="お名前" required>
+          <input type="email" name="email" placeholder="Tu correo" data-jp-ph="メールアドレス" required>
+          <input type="text" name="Negocio" placeholder="Nombre de tu negocio (opcional)" data-jp-ph="お店の名前（任意）">
           <select name="Servicio" id="servicio" required>
-            <option value="">¿Qué necesitas?</option>
-            <option>App de pedidos</option>
-            <option>Página web</option>
-            <option>Logo y publicidad</option>
-            <option>Juego o página a medida</option>
+            <option value="" data-jp="何が必要ですか？">¿Qué necesitas?</option>
+            <option value="App de pedidos" data-jp="注文アプリ">App de pedidos</option>
+            <option value="Página web" data-jp="ウェブサイト">Página web</option>
+            <option value="Logo y publicidad" data-jp="ロゴと広告">Logo y publicidad</option>
+            <option value="Juego o página a medida" data-jp="オーダーメイドのゲームやページ">Juego o página a medida</option>
           </select>
         </div>
-        <textarea name="Mensaje" rows="5" placeholder="Cuéntame tu idea" required></textarea>
-        <button type="submit" class="btn rosa">Cotiza gratis</button>
+        <textarea name="Mensaje" rows="5" placeholder="Cuéntame tu idea" data-jp-ph="アイデアを教えてください" required></textarea>
+        <button type="submit" class="btn rosa" data-jp="無料見積もり">Cotiza gratis</button>
       </form>
 
-      <p class="correo-visible">O escríbeme directo a <a href="mailto:joelandres708@gmail.com">joelandres708@gmail.com</a></p>
+      <p class="correo-visible" data-jp="または直接メールで：&lt;a href=&quot;mailto:joelandres708@gmail.com&quot;&gt;joelandres708@gmail.com&lt;/a&gt;">O escríbeme directo a <a href="mailto:joelandres708@gmail.com">joelandres708@gmail.com</a></p>
     </div>
   </div>
 
-  <footer>
+  <footer data-jp="© 2026 Joel Serrano · FusionXp · 日本への夢を込めて 🇯🇵">
     © 2026 Joel Serrano · FusionXp · Hecho con sueños de Japón 🇯🇵
   </footer>
 
@@ -1431,6 +1471,68 @@
 
     let frase = "Estudiante, programador y creador de juegos y apps.";
     let letra = 0;
+
+    let frases = {
+      es: "Estudiante, programador y creador de juegos y apps.",
+      jp: "学生、プログラマー、そしてゲームとアプリのクリエイター。"
+    };
+    let idioma = "es";
+
+    function ponerIdioma(nuevo) {
+      idioma = nuevo;
+
+      document.querySelectorAll("[data-jp]").forEach(function (el) {
+        if (!el.dataset.es) {
+          el.dataset.es = el.innerHTML;
+        }
+        if (idioma == "jp") {
+          el.innerHTML = el.dataset.jp;
+        } else {
+          el.innerHTML = el.dataset.es;
+        }
+      });
+
+      document.querySelectorAll("[data-jp-ph]").forEach(function (el) {
+        if (!el.dataset.esPh) {
+          el.dataset.esPh = el.placeholder;
+        }
+        if (idioma == "jp") {
+          el.placeholder = el.dataset.jpPh;
+        } else {
+          el.placeholder = el.dataset.esPh;
+        }
+      });
+
+      if (idioma == "jp") {
+        document.getElementById("boton-idioma").textContent = "ES";
+        document.documentElement.lang = "ja";
+        document.body.classList.add("japones");
+      } else {
+        document.getElementById("boton-idioma").textContent = "日本語";
+        document.documentElement.lang = "es";
+        document.body.classList.remove("japones");
+      }
+
+      frase = frases[idioma];
+      if (letra > 0) {
+        letra = frase.length;
+        document.getElementById("texto").textContent = frase;
+      }
+
+      try {
+        localStorage.setItem("idioma", idioma);
+      } catch (e) {
+      }
+    }
+
+    function cambiarIdioma() {
+      if (idioma == "es") {
+        ponerIdioma("jp");
+      } else {
+        ponerIdioma("es");
+      }
+    }
+
 
     function escribir() {
       if (letra < frase.length) {
@@ -1506,6 +1608,12 @@
         document.getElementById("arriba").classList.remove("mostrar");
       }
     });
+    try {
+      if (localStorage.getItem("idioma") == "jp") {
+        ponerIdioma("jp");
+      }
+    } catch (e) {
+    }
   </script>
 
 </body>
