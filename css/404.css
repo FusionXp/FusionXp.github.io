@@ -1,0 +1,123 @@
+:root {
+  --bg: #0b0b14;
+  --cyan: #00f0ff;
+  --pink: #ff2e63;
+  --text: #e6e6f0;
+  --muted: #a0a0c0;
+  --font-pixel: 'Press Start 2P', 'DotGothic16', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.7;
+  text-align: center;
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grid-floor {
+  position: fixed;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  height: 45%;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.2) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: perspective(300px) rotateX(60deg);
+  transform-origin: top;
+  animation: advance 2s linear infinite;
+  mask-image: linear-gradient(transparent, black);
+  -webkit-mask-image: linear-gradient(transparent, black);
+}
+
+@keyframes advance {
+  from { background-position: 0 0; }
+  to { background-position: 0 50px; }
+}
+
+.lost {
+  position: relative;
+  max-width: 520px;
+}
+
+.logo {
+  display: inline-block;
+  margin-bottom: 36px;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--cyan);
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+.code {
+  font-family: var(--font-pixel);
+  font-size: 56px;
+  color: var(--pink);
+  text-shadow: 0 0 20px rgba(255, 46, 99, 0.6);
+}
+
+h1 {
+  margin: 20px 0 8px;
+  font-size: 26px;
+  color: var(--cyan);
+}
+
+.jp {
+  color: var(--muted);
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+}
+
+p {
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: var(--cyan);
+  color: var(--bg);
+  box-shadow: 0 0 18px var(--cyan);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
