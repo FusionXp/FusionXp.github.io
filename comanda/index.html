@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- When you use Supabase, add your project URL to connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Comanda | Pide en línea</title>
+<meta name="description" content="Sistema de pedidos para restaurantes: menú, carrito, WhatsApp y panel para el dueño. Demo con datos inventados.">
+<meta property="og:title" content="Comanda | Sistema de pedidos">
+<meta property="og:description" content="Menú, carrito, WhatsApp y panel para el dueño. Prueba la demo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fusionxp.github.io/comanda/img/preview.png">
+<meta name="theme-color" content="#2b1a12">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shop.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/shop.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#menu">Saltar al menú</a>
+<noscript><p class="notice">Esta página necesita JavaScript para mostrar el menú.</p></noscript>
+
+<div class="demo-bar" id="demo-bar" hidden>
+  <p>Demo con negocios inventados.</p>
+  <nav aria-label="Demo">
+    <a href="?shop=brasita" data-shop-link="brasita">Pollería</a>
+    <a href="?shop=doble-piso" data-shop-link="doble-piso">Hamburguesería</a>
+    <a href="panel.html">Panel del dueño</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 id="shop-name">Cargando</h1>
+      <p id="shop-tagline"></p>
+      <p class="open-state" id="open-state" hidden></p>
+    </div>
+    <img id="hero-image" src="img/food/whole-chicken.svg" alt="" width="240" height="200">
+  </div>
+</header>
+
+<nav class="categories" aria-label="Categorías del menú"><div class="wrap" id="category-links"></div></nav>
+
+<div class="wrap layout">
+  <main id="menu" tabindex="-1" aria-live="polite"></main>
+  <aside class="ticket side-ticket" aria-labelledby="ticket-title">
+    <h2 id="ticket-title">Tu pedido</h2>
+    <div id="side-lines"></div>
+    <p class="ticket-total"><span>Subtotal</span><strong id="side-total">$0.00</strong></p>
+    <button class="btn primary" id="open-checkout" type="button" disabled>Completar mis datos</button>
+  </aside>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <h2>Tus datos</h2>
+    <p id="privacy-text"></p>
+    <p>Hecho por <a href="https://fusionxp.github.io/" target="_blank" rel="noopener noreferrer">Joel Serrano</a></p>
+  </div>
+</footer>
+
+<div class="bottom-bar" id="bottom-bar" hidden>
+  <button class="btn primary" id="open-checkout-mobile" type="button"><span id="bottom-count"></span><strong id="bottom-total"></strong></button>
+</div>
+
+<dialog id="checkout" aria-labelledby="checkout-title">
+  <div class="ticket">
+    <div id="checkout-step">
+      <div class="dialog-head">
+        <h2 id="checkout-title">Tu pedido</h2>
+        <button class="btn" id="close-checkout" type="button">Seguir viendo</button>
+      </div>
+      <div id="checkout-lines"></div>
+      <form id="order-form" novalidate>
+        <fieldset>
+          <legend>¿Cómo lo recibes?</legend>
+          <label class="option"><input type="radio" name="delivery" value="delivery" checked> <span id="delivery-label">A domicilio</span></label>
+          <label class="option"><input type="radio" name="delivery" value="pickup"> <span>Lo retiro en el local</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="name">Nombre</label>
+          <input id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="phone">Celular</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-error">
+          <p class="error" id="phone-error" hidden></p>
+        </div>
+        <div class="field" id="address-field">
+          <label for="address">Dirección y referencia</label>
+          <input id="address" name="address" autocomplete="street-address" maxlength="160" aria-describedby="address-error">
+          <p class="error" id="address-error" hidden></p>
+        </div>
+        <fieldset>
+          <legend>¿Cómo pagas?</legend>
+          <label class="option"><input type="radio" name="payment" value="cash" checked> <span>Efectivo</span></label>
+          <label class="option"><input type="radio" name="payment" value="transfer"> <span>Transferencia</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="notes">Notas para la cocina (opcional)</label>
+          <textarea id="notes" name="notes" rows="2" maxlength="200"></textarea>
+        </div>
+        <p class="ticket-total"><span>Total</span><strong id="checkout-total"></strong></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <button class="btn primary" id="send-order" type="submit">Hacer el pedido</button>
+      </form>
+    </div>
+    <div id="done-step" hidden>
+      <h2 id="done-title" tabindex="-1">Pedido guardado</h2>
+      <p>Tu código es</p>
+      <p class="order-code" id="done-code"></p>
+      <p class="ticket-total"><span>Total</span><strong id="done-total"></strong></p>
+      <p class="notice" id="price-changed" hidden>Un precio cambió mientras pedías. Este es el total actual.</p>
+      <p id="done-text"></p>
+      <a class="btn primary" id="whatsapp-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/">Enviar por WhatsApp</a>
+      <button class="btn" id="new-order" type="button">Volver al menú</button>
+    </div>
+  </div>
+</dialog>
+
+<p class="toast" id="toast" role="status"></p>
+</body>
+</html>
