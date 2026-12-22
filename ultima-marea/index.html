@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0a1328">
+  <title>Última Marea | Juego de supervivencia</title>
+  <meta name="description" content="Naufragas con tu gato en una isla donde el mar borra lo que toca. Juego de supervivencia en primera persona, con demo gratis para Windows.">
+  <link rel="canonical" href="https://fusionxp.github.io/ultima-marea/">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fusionxp.github.io/ultima-marea/">
+  <meta property="og:title" content="Última Marea">
+  <meta property="og:description" content="Naufragas con tu gato en una isla donde el mar borra lo que toca. Demo gratis para Windows.">
+  <meta property="og:image" content="https://fusionxp.github.io/ultima-marea/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fell.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#story" data-en="Skip to the content">Ir al contenido</a>
+
+  <header class="hero">
+    <video class="hero-video" id="storm" src="video/storm-loop.mp4" poster="img/storm-poster.webp" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="hero-shade"></div>
+
+    <div class="top wrap">
+      <a href="/" data-en="More projects by Joel">Más proyectos de Joel</a>
+      <div class="languages" role="group" aria-label="Idioma" data-en-label="Language">
+        <button type="button" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+
+    <h1 class="wrap">Última Marea</h1>
+
+    <div class="hero-text wrap">
+      <p data-en="You are shipwrecked with your cat on an island where the sea erases what it touches.">Naufragas con tu gato en una isla donde el mar borra lo que toca.</p>
+      <div class="hero-action">
+        <a class="button" href="#download" data-en="Get the demo">Descargar la demo</a>
+        <span data-en="Free, for Windows. In Spanish.">Gratis, para Windows.</span>
+      </div>
+      <button type="button" class="pause" id="pause" data-play="Mover el mar" data-play-en="Move the sea" data-stop="Detener el mar" data-stop-en="Stop the sea" hidden></button>
+    </div>
+    <div class="edge edge-bottom"></div>
+  </header>
+
+  <main>
+    <section class="story wrap" id="story">
+      <div class="story-text">
+        <h2 data-en="El Gaviota went looking for a sound">El Gaviota buscaba un sonido</h2>
+        <p data-en="Nico and his cat Bigotes spent six days following a signal that should not exist. The night they finally heard it, the sea took the boat.">Nico y su gato Bigotes llevaban seis días siguiendo una señal que no debía existir. La noche en que por fin la escucharon, el mar se llevó el barco.</p>
+        <p data-en="You wake up on the beach. To get out you have to repair a radio, build a shelter above the water and reach the lighthouse. Someone answers on channel seven, and knows more than she says.">Despiertas en la playa. Para salir tienes que reparar una radio, levantar un refugio por encima del agua y llegar al faro. Alguien responde en el canal siete, y sabe más de lo que dice.</p>
+      </div>
+      <figure class="story-video">
+        <video id="intro" src="video/intro.mp4" poster="img/intro-poster.webp" controls playsinline preload="none" width="1280" height="720" aria-label="Entrada del juego: El Gaviota en la tormenta, pintado en tinta y acuarela" data-en-label="Opening of the game: El Gaviota in the storm, painted in ink and watercolor"></video>
+        <button type="button" class="button play" id="play" data-en="Watch the opening" hidden>Ver la entrada</button>
+        <figcaption data-en="The opening of the game, painted in ink and watercolor. No sound here: that is for the game.">La entrada del juego, pintada en tinta y acuarela. Aquí va sin sonido: ese déjalo para el juego.</figcaption>
+      </figure>
+    </section>
+
+    <section class="tide wrap" id="tide">
+      <div class="tide-text">
+        <h2 data-en="What the water touches is forgotten">Lo que toca el agua, se olvida</h2>
+        <p data-en="On the night of the third day the Great Tide arrives. The journals you did not read in time are erased, and they do not come back.">La noche del tercer día llega la Gran Marea. Los diarios que no leíste a tiempo se borran, y no vuelven.</p>
+        <label for="level" data-en="Raise the tide">Sube la marea</label>
+        <input type="range" id="level" min="0" max="100" value="0">
+        <button type="button" class="link" id="reset" data-en="Dry the page" disabled>Secar la página</button>
+      </div>
+      <div class="journal" id="journal">
+        <h3 data-en="Lighthouse keeper's journal, last page">Diario del farero, última página</h3>
+        <div class="journal-words" id="words"
+          data-text="Ya no recuerdo el nombre de mi esposa. Recuerdo el olor del café, pero no su cara. La marea se lleva eso: lo que toca, lo olvida.|Si escuchas a una mujer en la radio, no le digas todo. No hasta que sepas qué quiere.|El gato sabe más que nosotros. Síguelo."
+          data-text-en="I no longer remember my wife's name. I remember the smell of coffee, but not her face. The tide takes that: what it touches, it forgets.|If you hear a woman on the radio, do not tell her everything. Not until you know what she wants.|The cat knows more than we do. Follow him."></div>
+        <div class="water" id="water"></div>
+      </div>
+    </section>
+
+    <section class="island" id="island">
+      <div class="wrap">
+        <h2 data-en="An island to cross on foot">Una isla para cruzar a pie</h2>
+        <img class="torn wide" src="img/beach.webp" width="1600" height="900" loading="lazy" alt="La playa en primera persona: el hacha en la mano, palmeras, la selva al fondo y Bigotes sentado en la arena" data-en-alt="The beach in first person: the axe in hand, palm trees, the jungle behind and Bigotes sitting on the sand">
+        <div class="island-row">
+          <p class="lead" data-en="Beaches, a river, a lake, jungle, mangroves, caves, a bunker and a lighthouse. A day lasts nine minutes, and you have hunger, thirst and cold to deal with before night.">Playas, río, lago, selva, manglar, cuevas, un búnker y un faro. Un día dura nueve minutos, y antes de la noche tienes que resolver el hambre, la sed y el frío.</p>
+          <ul class="recipes" aria-label="Lo que puedes fabricar" data-en-label="What you can craft">
+            <li><img src="img/axe.webp" alt="" width="64" height="64" loading="lazy"><b data-en="Axe">Hacha</b><span data-en="3 branches, 2 stones, 2 fiber">3 ramas, 2 piedras, 2 fibras</span></li>
+            <li><img src="img/torch.webp" alt="" width="64" height="64" loading="lazy"><b data-en="Torch">Antorcha</b><span data-en="1 branch, 2 fiber">1 rama, 2 fibras</span></li>
+            <li><img src="img/campfire.webp" alt="" width="64" height="64" loading="lazy"><b data-en="Campfire">Fogata</b><span data-en="4 branches, 4 stones">4 ramas, 4 piedras</span></li>
+            <li><img src="img/shelter-icon.webp" alt="" width="64" height="64" loading="lazy"><b data-en="Shelter">Refugio</b><span data-en="8 wood, 6 fiber, 4 branches">8 maderas, 6 fibras, 4 ramas</span></li>
+          </ul>
+        </div>
+        <div class="pair">
+          <img class="torn" src="img/shelter.webp" width="1200" height="675" loading="lazy" alt="El refugio elevado, con una rampa, y una fogata encendida en la playa" data-en-alt="The raised shelter, with a ramp, and a lit campfire on the beach">
+          <img class="torn low" src="img/river.webp" width="1200" height="675" loading="lazy" alt="El río de la isla entre hierba alta y palmeras" data-en-alt="The river of the island between tall grass and palm trees">
+        </div>
+      </div>
+    </section>
+
+    <section class="cat wrap" id="bigotes">
+      <video class="torn cat-paint" id="cat" src="video/bigotes.mp4" poster="img/bigotes-poster.webp" muted loop playsinline preload="none" width="960" height="540" aria-label="Bigotes, un gato naranja, mira de cerca. Pintado en acuarela" data-en-label="Bigotes, an orange cat, looks at you up close. Painted in watercolor"></video>
+      <img class="torn cat-game" src="img/bigotes.webp" width="1200" height="675" loading="lazy" alt="Bigotes dentro del juego, sentado en el cerro del faro" data-en-alt="Bigotes in the game, sitting on the hill of the lighthouse">
+      <div class="cat-text">
+        <h2 data-en="This is Bigotes. Follow him.">Él es Bigotes. Síguelo.</h2>
+        <p data-en="Press Q and he takes you to what you still have to find. The rest of the time he wanders, hunts crabs and gets nervous before you do when the tide is coming.">Pulsa Q y te lleva hacia lo que te falta por encontrar. El resto del tiempo pasea, caza cangrejos y se pone nervioso antes que tú cuando viene la marea.</p>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="edge edge-top"></div>
+      <div class="wrap download-grid">
+        <div>
+          <h2 data-en="Play the demo">Juega la demo</h2>
+          <p class="lead" data-en="It is the whole first act, from the storm to the lighthouse. The story ends there for now.">Es el primer acto completo, desde la tormenta hasta el faro. La historia termina ahí por ahora.</p>
+          <p><a class="button" href="https://github.com/FusionXp/ultima-marea/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Download for Windows">Descargar para Windows</a></p>
+          <p class="small" data-en="A 368 MB zip, on GitHub. Unzip it and open &lt;b&gt;UltimaMarea.exe&lt;/b&gt;: there is nothing to install. The game is in Spanish.">Un zip de 368 MB, en GitHub. Descomprímelo y abre <b>UltimaMarea.exe</b>: no hay que instalar nada.</p>
+          <p class="small" data-en="Windows may warn you because the program is not signed. Choose &lt;b&gt;More info&lt;/b&gt; and then &lt;b&gt;Run anyway&lt;/b&gt;.">Windows puede avisarte porque el programa no está firmado. Elige <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
+        </div>
+
+        <div class="controls">
+          <h3 data-en="Controls">Controles</h3>
+          <dl>
+            <div><dt>W A S D</dt><dd data-en="Walk">Caminar</dd></div>
+            <div><dt data-en="Mouse">Ratón</dt><dd data-en="Look">Mirar</dd></div>
+            <div><dt>Shift</dt><dd data-en="Run">Correr</dd></div>
+            <div><dt data-en="Space">Espacio</dt><dd data-en="Jump and swim up">Saltar y nadar hacia arriba</dd></div>
+            <div><dt>E</dt><dd data-en="Pick up, eat, read and use">Recoger, comer, leer y usar</dd></div>
+            <div><dt data-en="Click">Clic</dt><dd data-en="Chop with the axe">Talar con el hacha</dd></div>
+            <div><dt>Tab</dt><dd data-en="Craft">Fabricar</dd></div>
+            <div><dt>F</dt><dd data-en="Torch">Antorcha</dd></div>
+            <div><dt>Q</dt><dd data-en="Ask Bigotes to guide you">Pedirle a Bigotes que te guíe</dd></div>
+            <div><dt>R</dt><dd data-en="Track the signal">Rastrear la señal</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <h3 data-en="What you need">Qué necesitas</h3>
+          <p class="small" data-en="64-bit Windows, a graphics card with Vulkan and about 900 MB free. I have only tested it on a PC with an RTX 5060. If it runs slowly, lower the quality in the settings.">Windows de 64 bits, una tarjeta gráfica con Vulkan y unos 900 MB libres. Solo lo probé en una PC con una RTX 5060. Si te va lento, baja la calidad en Ajustes.</p>
+        </div>
+        <div>
+          <h3 data-en="What still fails">Lo que todavía falla</h3>
+          <p class="small" data-en="Bigotes slides a little when he runs, and the drowned who appear at night are flat silhouettes. If you find something else, &lt;a href=&quot;https://github.com/FusionXp/ultima-marea/issues&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;tell me on GitHub&lt;/a&gt;.">A Bigotes le resbalan un poco las patas al correr, y los ahogados que aparecen de noche son siluetas planas. Si encuentras algo más, <a href="https://github.com/FusionXp/ultima-marea/issues" target="_blank" rel="noopener noreferrer">cuéntamelo en GitHub</a>.</p>
+        </div>
+      </div>
+
+      <footer class="wrap">
+        <p data-en="A game by Joel Serrano, from Bigotes Group. I started it in Unity, closed it, and rebuilt it in Godot.">Un juego de Joel Serrano, de Bigotes Group. Lo empecé en Unity, lo cerré y lo rehíce en Godot.</p>
+        <p>
+          <a href="https://github.com/FusionXp/ultima-marea" target="_blank" rel="noopener noreferrer" data-en="Source code">Código</a>
+          <a href="https://github.com/FusionXp/ultima-marea/blob/main/LICENCIAS.md" target="_blank" rel="noopener noreferrer" data-en="Credits and licenses">Créditos y licencias</a>
+          <a href="/" data-en="More projects by Joel">Más proyectos de Joel</a>
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="/js/language.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -550,7 +550,7 @@ section {
 }
 
 .cover-marea {
-  background: url(../img/ultima-marea.svg) center / cover, linear-gradient(180deg, #0d1b2a, #e07a5f);
+  background: url(../img/cover-marea.jpg) center / cover, linear-gradient(180deg, #0d1b2a, #e07a5f);
 }
 
 .cover-comanda {
@@ -1224,6 +1224,10 @@ button:focus-visible,
 }
 
 @media (max-width: 700px) {
+  .cover-marea {
+    background-image: url(../img/cover-marea-phone.jpg), linear-gradient(180deg, #0d1b2a, #e07a5f);
+  }
+
   .cover-comanda {
     background-image: url(../img/cover-comanda-phone.jpg), linear-gradient(135deg, #22282b, #ffc629);
   }

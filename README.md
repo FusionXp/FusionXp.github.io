@@ -22,6 +22,7 @@ js/game/            Sakura Ronin, the mini-game of the main page and the 404 pag
 img/                Images (covers of the project cards are SVG, JPG or PNG; cover-*-phone.jpg is for small screens)
 comanda/            Comanda, ordering system (its own README, tests and database)
 agenda/             Agenda, appointment booking (its own README, tests and database)
+ultima-marea/       Page of the game Última Marea (Spanish and English, uses /js/language.js)
 ```
 
 ## Projects
@@ -33,7 +34,7 @@ Each project is a flip card in the `#projects` section of `index.html`: a front 
 3. Update the project counter (`data-end` of the first `.counter`).
 4. Add a devlog entry with the same `data-project` value used by its filter button.
 
-Current projects: Tradición Gourmet, Backrooms, Kotoba no Mura, Última Marea (an unfinished prototype, linked to its GitHub repository because it has no web page), Comanda and Agenda.
+Current projects: Tradición Gourmet, Backrooms, Kotoba no Mura, Última Marea, Comanda and Agenda.
 
 ## Mini-game
 
