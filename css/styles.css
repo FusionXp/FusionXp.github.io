@@ -539,11 +539,11 @@ section {
 }
 
 .cover-comanda {
-  background: url(../img/comanda.jpg) 88% center / cover, linear-gradient(135deg, #22282b, #ffc629);
+  background: url(../img/cover-comanda.jpg) center / cover, linear-gradient(135deg, #22282b, #ffc629);
 }
 
 .cover-agenda {
-  background: url(../img/agenda.jpg) 70% center / cover, linear-gradient(135deg, #10131a, #d3b06c);
+  background: url(../img/cover-agenda.jpg) center / cover, linear-gradient(135deg, #10131a, #d3b06c);
 }
 
 .card-back .btn {
@@ -1180,6 +1180,14 @@ button:focus-visible,
 }
 
 @media (max-width: 700px) {
+  .cover-comanda {
+    background-image: url(../img/cover-comanda-phone.jpg), linear-gradient(135deg, #22282b, #ffc629);
+  }
+
+  .cover-agenda {
+    background-image: url(../img/cover-agenda-phone.jpg), linear-gradient(135deg, #10131a, #d3b06c);
+  }
+
   .socials {
     left: 20px;
     bottom: 24px;
