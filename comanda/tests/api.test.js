@@ -20,7 +20,7 @@ before(async () => {
 
 test("a customer reads the menu and orders", async () => {
   const menu = await api.getMenu("brasita");
-  assert.equal(menu.products.length, 9);
+  assert.equal(menu.products.length, 12);
   const saved = await api.createOrder(order);
   assert.equal(saved.total_cents, 950);
 });

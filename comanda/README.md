@@ -10,7 +10,9 @@ Ordering system for small restaurants: menu, cart, WhatsApp message and a panel 
 
 **Customer**
 
-- Menu by category, sold out products, open and closed state.
+- Photo menu with one tab per section. All sections are built once, so changing takes one frame and the page does not move.
+- Change of shop without loading the page again.
+- Sold out products, open and closed state.
 - Cart that survives a page reload.
 - Delivery or pickup, cash or transfer.
 - The order is saved first, then it is sent by WhatsApp with its code.
@@ -39,8 +41,10 @@ css/                      base.css is shared, then one file per page
 js/shop.js, js/panel.js   what each page does
 js/config.js              settings
 js/lib/                   small functions without DOM: cart, prices, messages, validation
+js/ui/                    menu, cover and sparks
 js/services/              demo-backend.js and supabase-backend.js have the same functions, api.js picks one
 supabase/schema.sql       tables, rules and permissions
+img/hero, food, story     photos of each shop
 supabase/seed.sql         demo menu, made with "npm run seed"
 tests/                    run with "npm test"
 ```
@@ -82,8 +86,9 @@ tests/                    run with "npm test"
    ```
 4. Write the project URL and the **publishable** key in `js/config.js`. Never the secret key.
 5. Add the same URL to `connect-src` in the Content-Security-Policy of both pages.
-6. Add your shop id to `js/boot.js` and its texts to `SHOP_TEXTS` in `js/config.js`. Colors are at the top of `css/shop.css`.
-7. Run `npm test`.
+6. Add your shop id to `js/boot.js` and its texts to `SHOP_TEXTS` in `js/config.js`. Colors are at the top of `css/shop.css`. Add your cover (`img/hero/your-shop.webp` and `your-shop-phone.webp`), three kitchen photos and a logo (`img/your-shop-mark.svg`).
+7. Use photos of your own dishes in `img/food`. The ones in this repository are only examples.
+8. Run `npm test`.
 
 Use one Supabase project per client, so a mistake with one client never touches another.
 
@@ -96,6 +101,10 @@ npm test
 npm run lint
 ```
 
-Drawings made for this project. Fonts: Rubik, Lilita One and Bungee (SIL Open Font License, see `fonts/LICENSES.txt`).
+## Photos and fonts
+
+Every photo has a free license. Sources and authors are in [`credits.html`](https://fusionxp.github.io/comanda/credits.html), and the MIT texts are in `licenses/`. The photo of the whole chicken is by Evan Swigart (CC BY 2.0) and must keep its credit.
+
+Fonts: Vollkorn, Alfa Slab One, Alegreya Sans and Rubik (SIL Open Font License, see `fonts/LICENSES.txt`).
 
 Made by [Joel Serrano](https://fusionxp.github.io/).

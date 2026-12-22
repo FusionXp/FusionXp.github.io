@@ -1,6 +1,4 @@
 @font-face { font-family: "Rubik"; src: url("../fonts/rubik-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
-@font-face { font-family: "Lilita One"; src: url("../fonts/lilita-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Bungee"; src: url("../fonts/bungee-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 
 :root {
   --ink: #2b1a12;
@@ -13,13 +11,12 @@
   --band: #ffc629;
   --on-band: #2b1a12;
   --error: #b3150f;
-  --display: "Lilita One", "Arial Black", sans-serif;
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 1rem/1.5 "Rubik", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
@@ -73,6 +70,6 @@ dialog .btn { width: 100%; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  * { animation: none !important; }
   * { transition: none !important; }
 }

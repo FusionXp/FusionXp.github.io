@@ -210,7 +210,7 @@ async function toggleOpen() {
 function renderProducts() {
   byId("product-rows").replaceChildren(...products.map((product) =>
     h("li", { class: product.is_available ? "" : "sold-out" },
-      h("img", { src: `img/food/${product.image}.svg`, alt: "", width: 72, height: 60 }),
+      h("img", { src: `img/food/${product.image}.webp`, alt: "", width: 72, height: 72 }),
       h("div", {}, h("b", {}, product.name), h("span", {}, `${product.category}, ${formatMoney(product.price_cents)}`)),
       h("button", { class: "btn small", type: "button", dataset: { toggle: product.id } }, product.is_available ? "Marcar agotado" : "Volver a vender"),
       h("button", { class: "btn small", type: "button", dataset: { edit: product.id } }, "Editar"),
@@ -226,7 +226,7 @@ function openProduct(product) {
   byId("product-description").value = product.description;
   byId("product-price").value = product.price_cents ? (product.price_cents / 100).toFixed(2) : "";
   byId("product-image").value = product.image;
-  byId("product-preview").src = `img/food/${product.image}.svg`;
+  byId("product-preview").src = `img/food/${product.image}.webp`;
   byId("product-error").hidden = true;
   const categories = [...new Set(products.map((item) => item.category))];
   byId("category-list").replaceChildren(...categories.map((value) => h("option", { value })));
@@ -321,7 +321,7 @@ function start() {
   byId("product-form").addEventListener("submit", saveProduct);
   byId("cancel-product").addEventListener("click", () => byId("product-dialog").close());
   byId("product-image").addEventListener("change", (event) => {
-    byId("product-preview").src = `img/food/${event.target.value}.svg`;
+    byId("product-preview").src = `img/food/${event.target.value}.webp`;
   });
   byId("add-product").addEventListener("click", () => {
     openProduct({ id: null, name: "", category: "", description: "", price_cents: null, image: products[0]?.image ?? "fries", is_available: true });

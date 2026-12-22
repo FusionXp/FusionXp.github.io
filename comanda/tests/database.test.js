@@ -61,7 +61,7 @@ test("wrong quantities and products are rejected", async () => {
     [{ product_id: 1, quantity: 21 }],
     [{ product_id: 1, quantity: 1.5 }],
     [{ product_id: 9999, quantity: 1 }],
-    [{ product_id: 12, quantity: 1 }], // belongs to the other shop
+    [{ product_id: 13, quantity: 1 }], // belongs to the other shop
     [{ product_id: "1; drop table private.orders", quantity: 1 }],
     [{ product_id: 1, quantity: 1 }, { product_id: 1, quantity: 1 }],
     Array.from({ length: 31 }, () => ({ product_id: 1, quantity: 1 })),

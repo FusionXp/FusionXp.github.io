@@ -7,82 +7,33 @@ import { buildOrderMessage, buildWhatsAppUrl } from "./lib/message.js";
 import { cleanText, normalizePhone, validateCustomer } from "./lib/validation.js";
 import { api } from "./services/api.js";
 import { readStorage, writeStorage } from "./services/storage.js";
+import { startEmbers } from "./ui/embers.js";
+import { createCounter, renderDishButtons, renderMenu, setupMenu } from "./ui/menu-view.js";
+import { renderCover, renderShop, setupShopView } from "./ui/shop-view.js";
 
-const shopId = document.documentElement.dataset.shop;
-const cartKey = `comanda:cart:${shopId}`;
 const checkout = byId("checkout");
 const form = byId("order-form");
 
+let shopId = document.documentElement.dataset.shop;
 let shop = null;
 let products = [];
 let cart = {};
 let requestId = crypto.randomUUID();
 let sending = false;
 
-// ---------- menu ----------
-
-function createCounter(product) {
-  const quantity = cart[product.id] ?? 0;
-  if (quantity === 0) {
-    return h("button", {
-      class: "btn add", type: "button", disabled: !shop.is_open,
-      "aria-label": `Agregar ${product.name}`,
-      dataset: { change: "1", product: product.id },
-    }, "Agregar");
-  }
-  return h("div", { class: "counter" },
-    h("button", { type: "button", "aria-label": `Quitar uno de ${product.name}`, dataset: { change: "-1", product: product.id } }, "−"),
-    h("span", {}, String(quantity)),
-    h("button", { type: "button", "aria-label": `Agregar uno de ${product.name}`, dataset: { change: "1", product: product.id } }, "+"),
-  );
-}
-
-function createProduct(product) {
-  return h("li", { class: product.is_available ? "product" : "product sold-out" },
-    h("img", { src: `img/food/${product.image}.svg`, alt: "", width: 240, height: 200, loading: "lazy" }),
-    h("div", { class: "product-text" },
-      h("h3", {}, product.name),
-      h("p", {}, product.description),
-      h("strong", {}, formatMoney(product.price_cents)),
-    ),
-    h("div", { class: "product-action" }, product.is_available ? createCounter(product) : "Agotado"),
-  );
-}
-
-function renderMenu() {
-  const categories = [...new Set(products.map((product) => product.category))];
-  const sections = categories.map((category, index) =>
-    h("section", { id: `category-${index}` },
-      h("h2", {}, category),
-      h("ul", { class: "products" }, ...products.filter((product) => product.category === category).map(createProduct)),
-    ),
-  );
-  byId("menu").replaceChildren(...sections);
-  byId("category-links").replaceChildren(
-    ...categories.map((category, index) => h("a", { href: `#category-${index}` }, category)),
-  );
-}
-
-function renderShop() {
-  const texts = SHOP_TEXTS[shopId];
-  document.title = `${shop.name} | Pide en línea`;
-  byId("shop-name").textContent = shop.name;
-  byId("shop-tagline").textContent = texts.tagline;
-  byId("hero-image").src = `img/food/${texts.heroImage}.svg`;
-  byId("open-state").textContent = shop.is_open ? "Abierto ahora" : "Cerrado por ahora. Puedes ver el menú.";
-  byId("open-state").classList.toggle("closed", !shop.is_open);
-  byId("open-state").hidden = false;
-  byId("delivery-label").textContent = `A domicilio (${formatMoney(shop.delivery_fee_cents)})`;
-}
-
 // ---------- cart ----------
+
+function getCartKey() {
+  return `comanda:cart:${shopId}`;
+}
 
 function createLines(lines) {
   if (lines.length === 0) return h("p", { class: "empty" }, "Aún no agregas nada. Elige algo del menú.");
   return h("ul", { class: "lines" }, ...lines.map((line) =>
     h("li", {},
+      h("img", { src: `img/food/${line.product.image}.webp`, alt: "", width: 720, height: 720 }),
       h("span", { class: "line-name" }, line.product.name),
-      createCounter(line.product),
+      createCounter(line.product, line.quantity, shop.is_open),
       h("span", { class: "line-total" }, formatMoney(line.total)),
     ),
   ));
@@ -99,33 +50,44 @@ function renderCart() {
   const fee = getDeliveryType() === "delivery" ? shop.delivery_fee_cents : 0;
   const canOrder = count > 0 && shop.is_open;
 
-  byId("side-lines").replaceChildren(createLines(lines));
   byId("checkout-lines").replaceChildren(createLines(lines));
-  byId("side-total").textContent = formatMoney(subtotal);
   byId("checkout-total").textContent = formatMoney(count > 0 ? subtotal + fee : 0);
+  form.hidden = count === 0;
+  byId("cart-label").textContent = count > 0 ? formatMoney(subtotal) : "Tu pedido";
+  byId("cart-count").textContent = String(count);
+  byId("cart-count").hidden = count === 0;
   byId("bottom-count").textContent = count === 1 ? "Ver 1 producto" : `Ver ${count} productos`;
   byId("bottom-total").textContent = formatMoney(subtotal);
   byId("bottom-bar").hidden = !canOrder;
-  byId("open-checkout").disabled = !canOrder;
   byId("send-order").disabled = !canOrder || sending;
   byId("address-field").hidden = getDeliveryType() === "pickup";
+}
+
+function renderAll() {
+  renderDishButtons(products, cart, shop.is_open);
+  renderCart();
+}
+
+function addToCart(productId, change) {
+  cart = changeQuantity(cart, productId, change);
+  requestId = crypto.randomUUID();
+  writeStorage(getCartKey(), cart);
+  renderAll();
+  byId("open-cart").classList.remove("bump");
+  void byId("open-cart").offsetWidth; // Restarts the small jump of the cart button.
+  byId("open-cart").classList.add("bump");
 }
 
 function handleCounterClick(event) {
   const button = event.target.closest("[data-change]");
   if (!button) return;
-  const container = button.closest("#menu, #side-lines, #checkout-lines");
-  const productId = button.dataset.product;
-
-  cart = changeQuantity(cart, productId, Number(button.dataset.change));
-  requestId = crypto.randomUUID();
-  writeStorage(cartKey, cart);
-  renderMenu();
-  renderCart();
+  const container = button.closest("#panels, #checkout-lines");
+  const { product, change } = button.dataset;
+  addToCart(product, Number(change));
 
   // The buttons were made again, so give the keyboard focus back.
-  const same = container.querySelector(`[data-product="${productId}"][data-change="${button.dataset.change}"]`);
-  const other = container.querySelector(`[data-product="${productId}"]`);
+  const same = container.querySelector(`[data-product="${product}"][data-change="${change}"]`);
+  const other = container.querySelector(`[data-product="${product}"]`);
   (same ?? other)?.focus({ preventScroll: true });
 }
 
@@ -135,6 +97,7 @@ function openCheckout() {
   byId("checkout-step").hidden = false;
   byId("done-step").hidden = true;
   byId("form-error").hidden = true;
+  renderCart();
   checkout.showModal();
   checkout.scrollTop = 0;
 }
@@ -201,7 +164,7 @@ async function sendOrder(event) {
     });
     cart = {};
     requestId = crypto.randomUUID();
-    writeStorage(cartKey, cart);
+    writeStorage(getCartKey(), cart);
     form.elements.notes.value = "";
     showDone(order, getSubtotal(lines) + fee);
   } catch (error) {
@@ -212,47 +175,87 @@ async function sendOrder(event) {
 
   sending = false;
   byId("send-order").textContent = "Hacer el pedido";
-  renderMenu();
-  renderCart();
+  renderAll();
 }
 
 // ---------- start ----------
 
 async function loadMenu() {
-  const menu = await api.getMenu(shopId);
+  const wantedShop = shopId;
+  const menu = await api.getMenu(wantedShop);
   if (!menu) throw new Error("Shop not found");
+  if (wantedShop !== shopId) return; // Another shop was chosen while this one was loading.
   shop = menu.shop;
   products = menu.products;
-  cart = readSavedCart(readStorage(cartKey), products);
-  renderShop();
-  renderMenu();
-  renderCart();
+  cart = readSavedCart(readStorage(getCartKey()), products);
+  renderShop(shop, products);
+  renderMenu(products);
+  renderAll();
 }
 
-async function start() {
+function showLoadError(error) {
+  const retry = h("button", { class: "btn primary", type: "button" }, "Intentar otra vez");
+  retry.addEventListener("click", () => window.location.reload());
+  byId("panels").replaceChildren(h("p", {}, getErrorText(error)), retry);
+}
+
+// Changes the shop without loading the page again.
+async function openShop(newShopId) {
+  shopId = newShopId;
+  requestId = crypto.randomUUID();
+  renderCover(shopId);
+  try {
+    await loadMenu();
+  } catch (error) {
+    showLoadError(error);
+  }
+}
+
+function readShopFromAddress() {
+  const wanted = new URLSearchParams(window.location.search).get("shop");
+  return Object.hasOwn(SHOP_TEXTS, wanted) ? wanted : Object.keys(SHOP_TEXTS)[0];
+}
+
+function handleShopLink(event) {
+  const link = event.target.closest("[data-shop-link]");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  if (link.dataset.shopLink === shopId) return;
+  window.history.pushState(null, "", link.getAttribute("href"));
+  window.scrollTo(0, 0);
+  openShop(link.dataset.shopLink);
+}
+
+function start() {
   byId("demo-bar").hidden = !IS_DEMO;
-  document.querySelector(`[data-shop-link="${shopId}"]`)?.setAttribute("aria-current", "page");
   byId("privacy-text").textContent = IS_DEMO
-    ? "Esta es una demo. Lo que escribas se queda en tu navegador y no llega a ningún servidor. Usa datos inventados."
+    ? "Esta es una demo con un negocio inventado. Lo que escribas se queda en tu navegador y no llega a ningún servidor."
     : "Usamos tu nombre, celular y dirección solo para preparar y entregar tu pedido. Los borramos después de 90 días.";
 
+  setupMenu();
+  setupShopView();
+  startEmbers(byId("embers"));
+
   document.addEventListener("click", handleCounterClick);
-  byId("open-checkout").addEventListener("click", openCheckout);
-  byId("open-checkout-mobile").addEventListener("click", openCheckout);
+  document.addEventListener("click", handleShopLink);
+  window.addEventListener("popstate", () => {
+    if (readShopFromAddress() !== shopId) openShop(readShopFromAddress());
+  });
+  byId("add-star").addEventListener("click", (event) => {
+    addToCart(event.currentTarget.dataset.product, 1);
+    showToast("Agregado a tu pedido");
+  });
+  byId("open-cart").addEventListener("click", openCheckout);
+  byId("open-cart-mobile").addEventListener("click", openCheckout);
   byId("close-checkout").addEventListener("click", () => checkout.close());
+  checkout.addEventListener("click", (event) => {
+    if (event.target === checkout) checkout.close();
+  });
   byId("new-order").addEventListener("click", () => checkout.close());
   form.addEventListener("submit", sendOrder);
   form.addEventListener("change", renderCart);
 
-  try {
-    await loadMenu();
-  } catch (error) {
-    byId("shop-name").textContent = "Menú no disponible";
-    const retry = h("button", { class: "btn primary", type: "button" }, "Intentar otra vez");
-    retry.addEventListener("click", () => window.location.reload());
-    byId("menu").replaceChildren(h("p", {}, getErrorText(error)), retry);
-    showToast(getErrorText(error));
-  }
+  openShop(shopId);
 }
 
 start();

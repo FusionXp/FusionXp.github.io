@@ -12,8 +12,9 @@
 <meta property="og:description" content="Menú, carrito, WhatsApp y panel para el dueño. Prueba la demo.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://fusionxp.github.io/comanda/img/preview.png">
-<meta name="theme-color" content="#2b1a12">
+<meta name="theme-color" content="#14241b">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alegreya-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/shop.css">
 <script src="js/boot.js"></script>
@@ -24,7 +25,6 @@
 <noscript><p class="notice">Esta página necesita JavaScript para mostrar el menú.</p></noscript>
 
 <div class="demo-bar" id="demo-bar" hidden>
-  <p>Demo con negocios inventados.</p>
   <nav aria-label="Demo">
     <a href="?shop=brasita" data-shop-link="brasita">Pollería</a>
     <a href="?shop=doble-piso" data-shop-link="doble-piso">Hamburguesería</a>
@@ -32,39 +32,88 @@
   </nav>
 </div>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <h1 id="shop-name">Cargando</h1>
-      <p id="shop-tagline"></p>
-      <p class="open-state" id="open-state" hidden></p>
+<header class="hero" id="top">
+  <picture>
+    <source id="hero-phone" media="(max-width: 760px)">
+    <img id="hero-photo" alt="" fetchpriority="high">
+  </picture>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="wrap hero-text">
+    <img class="hero-mark" id="hero-mark" alt="" width="96" height="96">
+    <h1 id="shop-name">Comanda</h1>
+    <p class="hero-tagline" id="shop-tagline"></p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#menu">Ver el menú</a>
+      <button class="btn ghost" id="add-star" type="button" hidden></button>
     </div>
-    <img id="hero-image" src="img/food/whole-chicken.svg" alt="" width="240" height="200">
+    <p class="open-state" id="open-state" hidden></p>
   </div>
 </header>
 
-<nav class="categories" aria-label="Categorías del menú"><div class="wrap" id="category-links"></div></nav>
-
-<div class="wrap layout">
-  <main id="menu" tabindex="-1" aria-live="polite"></main>
-  <aside class="ticket side-ticket" aria-labelledby="ticket-title">
-    <h2 id="ticket-title">Tu pedido</h2>
-    <div id="side-lines"></div>
-    <p class="ticket-total"><span>Subtotal</span><strong id="side-total">$0.00</strong></p>
-    <button class="btn primary" id="open-checkout" type="button" disabled>Completar mis datos</button>
-  </aside>
+<div class="nav-band">
+  <div class="wrap">
+    <a class="nav-brand" href="#top"><img id="nav-mark" alt="" width="44" height="44"><span id="nav-name"></span></a>
+    <nav aria-label="Secciones">
+      <a href="#menu">Menú</a>
+      <a href="#kitchen">La cocina</a>
+      <a href="#how">Cómo pedir</a>
+    </nav>
+    <button class="cart-button" id="open-cart" type="button">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9h14l-1.2 11H6.200zM8.500 9V7a3.500 3.500 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span id="cart-label">Tu pedido</span>
+      <b id="cart-count" hidden></b>
+    </button>
+  </div>
 </div>
+
+<main>
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <h2 class="framed" id="menu-title">El menú</h2>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Secciones del menú"></div>
+      <div id="panels"></div>
+    </div>
+  </section>
+
+  <section class="kitchen" id="kitchen" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="kitchen-text">
+        <h2 id="story-title"></h2>
+        <p id="story-text"></p>
+      </div>
+      <div class="prints" id="prints"></div>
+    </div>
+  </section>
+
+  <div class="strip" id="strip"></div>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="framed" id="how-title">Cómo pedir</h2>
+      <ol class="steps">
+        <li><h3>Arma tu pedido</h3><p>Toca los platos que quieres. El total se suma solo.</p></li>
+        <li><h3>Deja tus datos</h3><p>Nombre, celular y dirección. No necesitas crear una cuenta.</p></li>
+        <li><h3>Confirma por WhatsApp</h3><p>Tu pedido queda guardado con un código y el local te responde por ahí.</p></li>
+      </ol>
+      <dl class="shop-facts">
+        <div><dt>Horario</dt><dd id="fact-hours"></dd></div>
+        <div><dt>Envío</dt><dd id="fact-delivery"></dd></div>
+        <div><dt>Pago</dt><dd>Efectivo o transferencia</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
 
 <footer class="footer">
   <div class="wrap">
-    <h2>Tus datos</h2>
+    <img id="footer-mark" alt="" width="72" height="72" loading="lazy">
     <p id="privacy-text"></p>
-    <p>Hecho por <a href="https://fusionxp.github.io/" target="_blank" rel="noopener noreferrer">Joel Serrano</a></p>
+    <p>Hecho por <a href="https://fusionxp.github.io/" target="_blank" rel="noopener noreferrer">Joel Serrano</a>. <a href="credits.html">Créditos de las fotos</a></p>
   </div>
 </footer>
 
 <div class="bottom-bar" id="bottom-bar" hidden>
-  <button class="btn primary" id="open-checkout-mobile" type="button"><span id="bottom-count"></span><strong id="bottom-total"></strong></button>
+  <button class="btn primary" id="open-cart-mobile" type="button"><span id="bottom-count"></span><strong id="bottom-total"></strong></button>
 </div>
 
 <dialog id="checkout" aria-labelledby="checkout-title">
@@ -72,7 +121,7 @@
     <div id="checkout-step">
       <div class="dialog-head">
         <h2 id="checkout-title">Tu pedido</h2>
-        <button class="btn" id="close-checkout" type="button">Seguir viendo</button>
+        <button class="btn small" id="close-checkout" type="button">Cerrar</button>
       </div>
       <div id="checkout-lines"></div>
       <form id="order-form" novalidate>

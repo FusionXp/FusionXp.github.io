@@ -5,6 +5,7 @@ import { ApiError } from "../lib/errors.js";
 import { readStorage, removeStorage, writeStorage } from "./storage.js";
 
 const KEY = "comanda:demo";
+const VERSION = 2; // Change it when the demo menu changes.
 let signedIn = false;
 
 function minutesAgo(minutes) {
@@ -14,19 +15,19 @@ function minutesAgo(minutes) {
 function makeSampleOrders() {
   return {
     brasita: [
-      { id: 2, code: "DEMO-002", customer_name: "Cliente de ejemplo", phone: "0990000002", delivery_type: "delivery", address: "Dirección de ejemplo, casa azul", payment: "transfer", notes: "Sin ensalada", delivery_fee_cents: 150, total_cents: 2325, status: "new", created_at: minutesAgo(4), items: [{ name: "Pollo entero", quantity: 1, unit_price_cents: 1650 }, { name: "Jugo de maracuyá", quantity: 1, unit_price_cents: 300 }, { name: "Papas fritas", quantity: 1, unit_price_cents: 225 }] },
+      { id: 2, code: "DEMO-002", customer_name: "Cliente de ejemplo", phone: "0990000002", delivery_type: "delivery", address: "Dirección de ejemplo, casa azul", payment: "transfer", notes: "Sin ensalada", delivery_fee_cents: 150, total_cents: 2225, status: "new", created_at: minutesAgo(4), items: [{ name: "Pollo entero", quantity: 1, unit_price_cents: 1650 }, { name: "Limonada", quantity: 1, unit_price_cents: 200 }, { name: "Papas fritas", quantity: 1, unit_price_cents: 225 }] },
       { id: 1, code: "DEMO-001", customer_name: "Cliente de ejemplo", phone: "0990000001", delivery_type: "pickup", address: "", payment: "cash", notes: "", delivery_fee_cents: 0, total_cents: 1300, status: "preparing", created_at: minutesAgo(16), items: [{ name: "Alitas BBQ", quantity: 2, unit_price_cents: 650 }] },
     ],
     "doble-piso": [
-      { id: 1, code: "DEMO-001", customer_name: "Cliente de ejemplo", phone: "0990000001", delivery_type: "pickup", address: "", payment: "cash", notes: "La carne bien cocida", delivery_fee_cents: 0, total_cents: 1350, status: "new", created_at: minutesAgo(6), items: [{ name: "Doble piso", quantity: 1, unit_price_cents: 575 }, { name: "Combo doble piso", quantity: 1, unit_price_cents: 775 }] },
+      { id: 1, code: "DEMO-001", customer_name: "Cliente de ejemplo", phone: "0990000001", delivery_type: "pickup", address: "", payment: "cash", notes: "La carne bien cocida", delivery_fee_cents: 0, total_cents: 895, status: "new", created_at: minutesAgo(6), items: [{ name: "Doble piso", quantity: 1, unit_price_cents: 695 }, { name: "Papas fritas", quantity: 1, unit_price_cents: 200 }] },
     ],
   };
 }
 
 function loadData() {
   const saved = readStorage(KEY);
-  if (saved?.version === 1 && Array.isArray(saved.shops) && saved.orders) return saved;
-  return { version: 1, shops: structuredClone(DEMO_SHOPS), orders: makeSampleOrders() };
+  if (saved?.version === VERSION && Array.isArray(saved.shops) && saved.orders) return saved;
+  return { version: VERSION, shops: structuredClone(DEMO_SHOPS), orders: makeSampleOrders() };
 }
 
 function saveData(data) {
