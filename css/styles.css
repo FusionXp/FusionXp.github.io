@@ -452,8 +452,14 @@ section {
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 30px;
+}
+
+@media (min-width: 700px) {
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .card {
@@ -527,6 +533,14 @@ section {
   background: url(../img/kotoba.svg) center / cover, linear-gradient(135deg, #2d6a4f, #95d5b2);
 }
 
+.cover-marea {
+  background: url(../img/ultima-marea.svg) center / cover, linear-gradient(180deg, #0d1b2a, #e07a5f);
+}
+
+.card-back .btn {
+  align-self: flex-start;
+}
+
 .card-back {
   transform: rotateY(180deg);
   background: var(--panel);
@@ -566,15 +580,6 @@ section {
   color: var(--pink);
 }
 
-.coming-soon {
-  display: inline-block;
-  padding: 12px 26px;
-  font-family: var(--font-pixel);
-  font-size: 11px;
-  border: 2px dashed var(--muted);
-  color: var(--muted);
-  text-align: center;
-}
 
 .timeline {
   position: relative;

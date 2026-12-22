@@ -215,6 +215,10 @@ main::before {
   border-bottom: 2px solid var(--border);
 }
 
+.entry .marea-art {
+  object-position: center 35%;
+}
+
 .entry .pixel {
   image-rendering: pixelated;
 }

@@ -16,8 +16,19 @@ css/404.css         Styles of the 404 page
 js/boot.js          Adds the "js" class to <html> before the first paint
 js/main.js          Behavior of the main page
 js/devlog.js        Project filter of the devlog
-img/                Images
+img/                Images (covers of the project cards are SVG or JPG)
 ```
+
+## Projects
+
+Each project is a flip card in the `#projects` section of `index.html`: a front (cover and title) and a back (text, tags and one link). To add a project:
+
+1. Put the cover in `img/` and add a `.cover-<name>` rule in `css/styles.css`.
+2. Copy one `.card` block, change its text (Spanish in the HTML, Japanese in `data-ja`) and its link.
+3. Update the project counter (`data-end` of the first `.counter`).
+4. Add a devlog entry with the same `data-project` value used by its filter button.
+
+Current projects: Tradición Gourmet, Backrooms, Kotoba no Mura and Última Marea (an unfinished prototype, linked to its GitHub repository because it has no web page).
 
 ## Routes
 
