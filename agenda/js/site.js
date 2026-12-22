@@ -37,10 +37,13 @@ function renderDays() {
   byId("days").replaceChildren(...days.map((day) => {
     const { weekday, number, month } = getDayParts(day);
     const free = getFreeHours(day).length;
+    let freeText = `${free} libres`;
+    if (free === 0) freeText = "Lleno";
+    if (free === 1) freeText = "1 libre";
     return h("button", {
       class: "day", type: "button", disabled: free === 0,
       "aria-pressed": day === selectedDay ? "true" : "false", dataset: { day },
-    }, h("span", {}, weekday), h("b", {}, number), h("span", {}, month), h("small", {}, free === 0 ? "Lleno" : `${free} libres`));
+    }, h("span", {}, weekday), h("b", {}, number), h("span", {}, month), h("small", {}, freeText));
   }));
 }
 
