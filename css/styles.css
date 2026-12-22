@@ -538,6 +538,14 @@ section {
   background: url(../img/ultima-marea.svg) center / cover, linear-gradient(180deg, #0d1b2a, #e07a5f);
 }
 
+.cover-comanda {
+  background: url(../img/comanda.jpg) 8% center / cover, linear-gradient(135deg, #22282b, #ffc629);
+}
+
+.cover-agenda {
+  background: url(../img/agenda.jpg) 70% center / cover, linear-gradient(135deg, #10131a, #d3b06c);
+}
+
 .card-back .btn {
   align-self: flex-start;
 }

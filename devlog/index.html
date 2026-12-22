@@ -44,10 +44,52 @@
     <button class="filter" data-filter="gourmet" type="button" aria-pressed="false">Tradición Gourmet</button>
     <button class="filter" data-filter="kotoba" type="button" aria-pressed="false">Kotoba no Mura</button>
     <button class="filter" data-filter="marea" type="button" aria-pressed="false">Última Marea</button>
+    <button class="filter" data-filter="comanda" type="button" aria-pressed="false">Comanda</button>
+    <button class="filter" data-filter="agenda" type="button" aria-pressed="false">Agenda</button>
     <button class="filter" data-filter="portfolio" type="button" aria-pressed="false">Portafolio</button>
   </div>
 
   <main>
+
+    <article class="entry" data-project="agenda">
+      <img src="../img/agenda.jpg" alt="Agenda: calendario de citas, reserva y panel privado">
+      <div class="content">
+        <div class="meta">
+          <span class="date">21 DIC 2026</span>
+          <span class="tag">Agenda</span>
+        </div>
+        <h2>Agenda: citas sin choques de horario</h2>
+        <p>Empezó como un boceto para una consulta psicológica. Ahora es un sistema completo, con una demo donde la psicóloga y los pacientes son inventados.</p>
+        <ul>
+          <li>Calendario de tres semanas con las horas libres y ocupadas</li>
+          <li>Un código privado para ver o cancelar la cita</li>
+          <li>Panel con login para confirmar, bloquear horas y borrar datos de pacientes</li>
+          <li>Botón para probar qué pasa si dos personas quieren la misma hora</li>
+        </ul>
+        <div class="learned"><b>Lo que aprendí:</b> la mejor forma de proteger un dato es no pedirlo. Por eso la página nunca pregunta el motivo de la consulta.</div>
+        <a href="https://fusionxp.github.io/agenda/" target="_blank" rel="noopener noreferrer" class="link-button">Probar la demo</a>
+      </div>
+    </article>
+
+    <article class="entry" data-project="comanda">
+      <img src="../img/comanda.jpg" alt="Comanda: menú de una pollería, de una hamburguesería y panel de pedidos">
+      <div class="content">
+        <div class="meta">
+          <span class="date">21 DIC 2026</span>
+          <span class="tag">Comanda</span>
+        </div>
+        <h2>Comanda: un sistema de pedidos para muchos locales</h2>
+        <p>Después de Tradición Gourmet quería algo que no tuviera que hacer desde cero para cada negocio. Comanda es un solo sistema que cambia de menú, colores y precios. La demo tiene una pollería y una hamburguesería inventadas.</p>
+        <ul>
+          <li>Menú, carrito y pedido por WhatsApp con código</li>
+          <li>Panel donde los pedidos cuelgan como comandas de cocina</li>
+          <li>El dueño cambia precios, marca productos agotados y abre o cierra el local</li>
+          <li>Base de datos en PostgreSQL que calcula el total, para que nadie cambie un precio desde el navegador</li>
+        </ul>
+        <div class="learned"><b>Lo que aprendí:</b> nunca hay que confiar en lo que manda el navegador. Los precios y los permisos se revisan en la base de datos.</div>
+        <a href="https://fusionxp.github.io/comanda/" target="_blank" rel="noopener noreferrer" class="link-button">Probar la demo</a>
+      </div>
+    </article>
 
     <article class="entry" data-project="kotoba">
       <img src="../img/kotoba.png" alt="El pueblo de Kotoba no Mura con el konbini, la casa de Hana, el torii y el arrozal" class="pixel">

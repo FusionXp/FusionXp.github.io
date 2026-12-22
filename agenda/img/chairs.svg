@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450">
+  <rect width="360" height="450" fill="#1f2738"/>
+  <circle cx="180" cy="168" r="66" fill="#d3b06c"/>
+  <path d="M0 356h360v94H0z" fill="#2c364b"/>
+  <ellipse cx="180" cy="396" rx="150" ry="26" fill="#8a4f3d"/>
+  <g id="chair" stroke-linejoin="round">
+    <path d="M44 250q0 -34 28 -34t30 34l6 62h-58z" fill="#6f8f86"/>
+    <path d="M40 300h84q12 0 12 14v32h-96z" fill="#85a79d"/>
+    <path d="M30 288q0 -14 14 -14t14 14v64h-28z" fill="#5c7a72"/>
+    <path d="M46 352l-6 34M122 346l6 40" stroke="#d9c6a0" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(360 0) scale(-1 1)">
+    <path d="M44 250q0 -34 28 -34t30 34l6 62h-58z" fill="#c98f5a"/>
+    <path d="M40 300h84q12 0 12 14v32h-96z" fill="#dba774"/>
+    <path d="M30 288q0 -14 14 -14t14 14v64h-28z" fill="#ad7745"/>
+    <path d="M46 352l-6 34M122 346l6 40" stroke="#d9c6a0" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path d="M158 338h44M180 338v50" stroke="#d9c6a0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M168 334v-16h20v16z" fill="#eee9de"/>
+  <path d="M178 318q-16 -14 -10 -32q14 8 10 32q2 -26 18 -36q6 22 -18 36" fill="#85a79d"/>
+</svg>

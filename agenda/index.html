@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- When you use Supabase, add your project URL to connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'">
+<meta name="referrer" content="no-referrer">
+<title>Agenda de citas | Psicología</title>
+<meta name="description" content="Agenda de citas para consulta psicológica: calendario, código para cancelar y panel privado. Demo con datos inventados.">
+<meta property="og:title" content="Agenda de citas para psicología">
+<meta property="og:description" content="Calendario sin choques de horario, login y panel privado. Prueba la demo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fusionxp.github.io/agenda/img/preview.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#book">Saltar a la agenda</a>
+<noscript><p class="notice">Esta página necesita JavaScript para mostrar los horarios.</p></noscript>
+
+<div class="demo-bar" id="demo-bar" hidden>
+  <p>Demo: consulta y pacientes inventados.</p>
+  <a href="panel.html">Panel de la psicóloga</a>
+</div>
+
+<header class="wrap site-head">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">A</span><span>Psic. Ana Ejemplo</span></a>
+  <nav aria-label="Secciones">
+    <a href="#book">Agendar</a>
+    <a href="#my-appointment">Ver mi cita</a>
+    <a href="#questions">Preguntas</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Un espacio tranquilo para escucharte y acompañarte</h1>
+        <p class="lead">Terapia psicológica para personas, parejas y familias. Elige tu hora en el calendario y reserva en pocos pasos.</p>
+        <a class="btn primary" href="#book">Agendar una cita</a>
+        <p class="next-hour" id="next-hour" hidden>Próxima hora libre: <button class="text-button" id="next-hour-button" type="button"></button></p>
+      </div>
+      <div class="arch"><img src="img/chairs.svg" alt="" width="360" height="450"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <h2 id="book-title">Agenda tu cita</h2>
+      <p class="lead">Las horas ocupadas salen tachadas. Horario de Ecuador.</p>
+      <div class="book-grid">
+        <div>
+          <fieldset class="group">
+            <legend>Modalidad</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="mode" value="office" checked> <span>Presencial</span></label>
+              <label class="choice"><input type="radio" name="mode" value="online"> <span>Online</span></label>
+            </div>
+          </fieldset>
+          <div class="group field">
+            <label for="service">Servicio</label>
+            <select id="service"></select>
+          </div>
+          <div class="group">
+            <h3 id="days-title">Día</h3>
+            <div class="days" id="days" role="group" aria-labelledby="days-title"></div>
+          </div>
+          <div class="group">
+            <h3 id="hours-title">Hora</h3>
+            <div class="hours" id="hours" role="group" aria-labelledby="hours-title"></div>
+          </div>
+          <button class="text-button" id="simulate" type="button" hidden>Probar: otra persona reserva esta hora antes que yo</button>
+        </div>
+
+        <aside class="summary" aria-labelledby="summary-title">
+          <div id="form-step">
+            <h3 id="summary-title">Tu cita</h3>
+            <dl class="facts">
+              <div><dt>Cuándo</dt><dd id="summary-when"></dd></div>
+              <div><dt>Servicio</dt><dd id="summary-service"></dd></div>
+              <div><dt>Modalidad</dt><dd id="summary-mode"></dd></div>
+              <div><dt>Valor</dt><dd id="summary-price"></dd></div>
+            </dl>
+            <form id="book-form" novalidate>
+              <div class="field">
+                <label for="name">Nombre y apellido</label>
+                <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="name-error">
+                <p class="error" id="name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="phone">Celular</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-error">
+                <p class="error" id="phone-error" hidden></p>
+              </div>
+              <label class="check"><input id="consent" name="consent" type="checkbox" aria-describedby="consent-error"> <span id="consent-text"></span></label>
+              <p class="error" id="consent-error" hidden></p>
+              <p class="error" id="form-error" role="alert" hidden></p>
+              <button class="btn primary" id="book-button" type="submit">Reservar esta cita</button>
+              <p class="hint">No preguntamos el motivo de tu consulta. Eso se conversa en la sesión.</p>
+            </form>
+          </div>
+          <div id="done-step" hidden>
+            <h3 id="done-title" tabindex="-1">Cita reservada</h3>
+            <p id="done-when"></p>
+            <p>Guarda este código. Es la única forma de ver o cancelar tu cita desde aquí.</p>
+            <p class="code" id="done-code"></p>
+            <button class="btn primary" id="copy-code" type="button">Copiar código</button>
+            <a class="btn" id="calendar-link" download="cita.ics" href="#book">Agregar a mi calendario</a>
+            <button class="text-button" id="book-another" type="button">Agendar otra cita</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="my-appointment" aria-labelledby="mine-title">
+    <div class="wrap mine-grid">
+      <div>
+        <h2 id="mine-title">Ver o cancelar mi cita</h2>
+        <p class="lead">Escribe el código que recibiste al reservar. Puedes cancelar hasta 12 horas antes.</p>
+      </div>
+      <div>
+        <form id="code-form" novalidate>
+          <div class="field">
+            <label for="code">Código de tu cita</label>
+            <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="AB12-CD34-EF56">
+          </div>
+          <p class="error" id="code-error" role="alert" hidden></p>
+          <button class="btn primary" type="submit" id="code-button">Buscar mi cita</button>
+        </form>
+        <div id="found" hidden>
+          <dl class="facts">
+            <div><dt>Cuándo</dt><dd id="found-when"></dd></div>
+            <div><dt>Servicio</dt><dd id="found-service"></dd></div>
+            <div><dt>Modalidad</dt><dd id="found-mode"></dd></div>
+            <div><dt>Estado</dt><dd id="found-status"></dd></div>
+          </dl>
+          <button class="btn danger" id="cancel-button" type="button">Cancelar mi cita</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="questions" aria-labelledby="questions-title">
+    <div class="wrap mine-grid">
+      <h2 id="questions-title">Preguntas frecuentes</h2>
+      <div class="questions">
+        <details open><summary>¿Cómo es la primera sesión?</summary><p>Cuentas qué te trajo y qué esperas. No hace falta llegar con todo claro. Al final acuerdan cómo seguir.</p></details>
+        <details><summary>¿Lo que cuento es confidencial?</summary><p>Sí, se maneja con reserva profesional. Las excepciones que pide la ley se explican en la primera sesión.</p></details>
+        <details><summary>¿Qué datos guarda esta página?</summary><p id="privacy-text"></p></details>
+        <details><summary>¿Qué necesito para una sesión online?</summary><p>Internet estable, audífonos si tienes y un lugar donde puedas hablar con tranquilidad.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p class="urgent"><strong>Si estás en una crisis o puedes hacerte daño, no esperes a una cita.</strong> En Ecuador llama al 911. En otro país, al número de emergencias.</p>
+  <p>Hecho por <a href="https://fusionxp.github.io/" target="_blank" rel="noopener noreferrer">Joel Serrano</a>. Los textos y precios son de ejemplo.</p>
+</footer>
+
+<p class="toast" id="toast" role="status"></p>
+</body>
+</html>
