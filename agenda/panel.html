@@ -17,7 +17,7 @@
 <body>
 <noscript><p class="notice">El panel necesita JavaScript.</p></noscript>
 
-<main class="login" id="login-view">
+<main class="login night" id="login-view">
   <form id="login-form">
     <span class="mark" aria-hidden="true">A</span>
     <h1>Panel privado</h1>
@@ -37,11 +37,12 @@
 </main>
 
 <div id="panel-view" hidden>
-  <header class="wrap panel-head">
+  <header class="night"><div class="wrap panel-head">
+    <span class="mark" aria-hidden="true">A</span>
     <h1>Agenda</h1>
     <button class="btn small" id="hide-names" type="button" aria-pressed="false">Ocultar nombres</button>
     <button class="btn small" id="sign-out" type="button">Salir</button>
-  </header>
+  </div></header>
 
   <nav class="wrap tabs" aria-label="Secciones del panel">
     <button type="button" id="agenda-tab" aria-pressed="true">Citas</button>

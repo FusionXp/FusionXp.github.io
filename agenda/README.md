@@ -10,8 +10,11 @@ Appointment booking for a psychologist: public calendar, a private code to see o
 
 **Patient**
 
+- Knows the practice first: services with prices, how the first session works and frequent questions.
+- Picks a service on its card and the booking form already has it chosen.
 - Sees free and taken hours for the next three weeks, always in Ecuador time.
 - Books with name and phone. The reason for the visit is never asked.
+- Can try a one minute breathing exercise. It respects the "reduce motion" setting.
 - Gets a code to see or cancel the appointment, and a calendar file whose title is only "Cita".
 
 **Psychologist**
@@ -38,8 +41,9 @@ The public demo has no server on purpose. A panel that anybody can open must not
 index.html, panel.html    the two pages
 css/                      base.css is shared, then one file per page
 js/site.js, js/panel.js   what each page does
-js/config.js              settings
+js/config.js              settings, and the photo and text of each service
 js/lib/                   small functions without DOM: dates, validation, calendar file
+js/ui/                    service cards, menu and breathing exercise
 js/services/              demo-backend.js and supabase-backend.js have the same functions, api.js picks one
 supabase/schema.sql       tables, rules and permissions
 supabase/seed.sql         example services and working hours
@@ -84,7 +88,8 @@ tests/                    run with "npm test"
    ```
 4. Write the project URL and the **publishable** key in `js/config.js`. Never the secret key.
 5. Add the same URL to `connect-src` in the Content-Security-Policy of both pages.
-6. Change the name and texts in `index.html`, then run `npm test`.
+6. Change the name, texts and photos in `index.html`, and the services in `SERVICE_DETAILS` (`js/config.js`). Use a real portrait of the professional and photos of the real office. Do not publish testimonials of patients.
+7. Run `npm test`.
 
 ## Development
 
@@ -95,6 +100,10 @@ npm test
 npm run lint
 ```
 
-Drawing made for this project. Fonts: Cormorant Garamond and Hanken Grotesk (SIL Open Font License, see `fonts/LICENSES.txt`).
+## Photos and fonts
+
+The photos are examples in the public domain (CC0). Sources are in [`credits.html`](https://fusionxp.github.io/agenda/credits.html). No photo shows a person as if she were the psychologist.
+
+Fonts: Cormorant Garamond, Hanken Grotesk and Mrs Saint Delafield (SIL Open Font License, see `fonts/LICENSES.txt`).
 
 Made by [Joel Serrano](https://fusionxp.github.io/).

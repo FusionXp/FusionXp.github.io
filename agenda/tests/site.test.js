@@ -1,13 +1,13 @@
 // Checks the files of the site: security rules and things that are easy to forget.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { SUPABASE_KEY, SUPABASE_URL } from "../js/config.js";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { SERVICE_DETAILS, SUPABASE_KEY, SUPABASE_URL } from "../js/config.js";
 
 const root = new URL("..", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const scripts = readdirSync(new URL("js", root), { recursive: true }).filter((name) => name.endsWith(".js")).map((name) => `js/${name}`);
-const pages = ["index.html", "panel.html"];
+const pages = ["index.html", "panel.html", "credits.html"];
 
 for (const page of pages) {
   const html = read(page);
@@ -29,8 +29,22 @@ for (const page of pages) {
 }
 
 test("every id used by the scripts exists in its page", () => {
-  for (const [script, page] of [["js/site.js", "index.html"], ["js/panel.js", "panel.html"]]) {
+  const uiScripts = scripts.filter((name) => name.startsWith("js/ui/")).map((name) => [name, "index.html"]);
+  for (const [script, page] of [["js/site.js", "index.html"], ["js/panel.js", "panel.html"], ...uiScripts]) {
     for (const [, id] of read(script).matchAll(/byId\("([^"]+)"\)/g)) assert.ok(read(page).includes(`id="${id}"`), `${page} #${id}`);
+  }
+});
+
+test("every photo exists and has a description", () => {
+  for (const page of pages) {
+    for (const [tag] of read(page).matchAll(/<(?:img|source)\b[^>]*>/g)) {
+      assert.ok(existsSync(new URL(/src(?:set)?="([^"]+)"/.exec(tag)[1], root)), tag);
+      if (tag.startsWith("<img")) assert.match(tag, /alt="[^"]{10,}"/);
+    }
+  }
+  for (const { photo, alt, text } of Object.values(SERVICE_DETAILS)) {
+    assert.ok(existsSync(new URL(`img/${photo}.webp`, root)), photo);
+    assert.ok(alt && text);
   }
 });
 

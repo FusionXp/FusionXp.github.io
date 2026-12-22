@@ -1,11 +1,14 @@
 import { IS_DEMO } from "./config.js";
 import { buildCalendarFile } from "./lib/calendar-file.js";
-import { formatDateTime, formatHour, getDay, getDayParts } from "./lib/dates.js";
+import { addDays, dayToDate, formatDateTime, formatHour, formatLongDay, getDay, getDayParts } from "./lib/dates.js";
 import { byId, h, showToast } from "./lib/dom.js";
 import { getErrorText } from "./lib/errors.js";
 import { MODE_LABELS, STATUS_LABELS } from "./lib/labels.js";
 import { cleanText, formatCode, isValidCode, normalizeCode, normalizePhone, validatePatient } from "./lib/validation.js";
 import { api } from "./services/api.js";
+import { startBreathe } from "./ui/breathe.js";
+import { startMenu } from "./ui/menu.js";
+import { formatPrice, renderServiceCards, renderServiceOptions } from "./ui/services.js";
 
 const form = byId("book-form");
 
@@ -29,22 +32,47 @@ function getMode() {
 }
 
 function getService() {
-  return services.find((service) => String(service.id) === byId("service").value);
+  const id = document.querySelector("input[name=service]:checked")?.value;
+  return services.find((service) => String(service.id) === id);
+}
+
+// Monday is 0, so the days line up with the names above them.
+function getColumn(day) {
+  return (dayToDate(day).getUTCDay() + 6) % 7;
+}
+
+function createDay(day, isFirst) {
+  const { number, month } = getDayParts(day);
+  const free = getFreeHours(day).length;
+  const freeText = free === 1 ? "1 libre" : `${free} libres`;
+  return h("button", {
+    class: "date", type: "button", disabled: free === 0,
+    "aria-pressed": day === selectedDay ? "true" : "false",
+    "aria-label": `${formatLongDay(dayToDate(day))}, ${free === 0 ? "sin horas libres" : freeText}`,
+    dataset: { day },
+  }, h("b", {}, number), h("small", {}, isFirst || number === "1" ? month : ""), h("i", {}, free === 0 ? "" : freeText));
 }
 
 function renderDays() {
-  const days = [...new Set(hours.map((hour) => getDay(hour.starts_at)))];
-  byId("days").replaceChildren(...days.map((day) => {
-    const { weekday, number, month } = getDayParts(day);
-    const free = getFreeHours(day).length;
-    let freeText = `${free} libres`;
-    if (free === 0) freeText = "Lleno";
-    if (free === 1) freeText = "1 libre";
-    return h("button", {
-      class: "day", type: "button", disabled: free === 0,
-      "aria-pressed": day === selectedDay ? "true" : "false", dataset: { day },
-    }, h("span", {}, weekday), h("b", {}, number), h("span", {}, month), h("small", {}, freeText));
-  }));
+  if (hours.length === 0) {
+    byId("days").replaceChildren();
+    return;
+  }
+  const first = getDay(hours[0].starts_at);
+  const last = getDay(hours.at(-1).starts_at);
+  const cells = Array.from({ length: getColumn(first) }, () => h("span"));
+  for (let day = first; day <= last; day = addDays(day, 1)) cells.push(createDay(day, day === first));
+  byId("days").replaceChildren(...cells);
+}
+
+function createHour(hour) {
+  const text = formatHour(hour.starts_at);
+  return h("button", {
+    class: "hour", type: "button", disabled: !hour.is_free,
+    "aria-pressed": hour.starts_at === selectedHour ? "true" : "false",
+    "aria-label": hour.is_free ? text : `${text}, ocupada`,
+    dataset: { hour: hour.starts_at },
+  }, text);
 }
 
 function renderHours() {
@@ -53,13 +81,11 @@ function renderHours() {
     byId("hours").replaceChildren(h("p", {}, "No hay horas libres en las próximas tres semanas."));
     return;
   }
-  byId("hours").replaceChildren(...list.map((hour) =>
-    h("button", {
-      class: "hour", type: "button", disabled: !hour.is_free,
-      "aria-pressed": hour.starts_at === selectedHour ? "true" : "false",
-      "aria-label": `${formatHour(hour.starts_at)}${hour.is_free ? "" : ", ocupada"}`,
-      dataset: { hour: hour.starts_at },
-    }, formatHour(hour.starts_at)),
+  const morning = list.filter((hour) => formatHour(hour.starts_at) < "12:00");
+  const afternoon = list.filter((hour) => formatHour(hour.starts_at) >= "12:00");
+  const parts = [["Mañana", morning], ["Tarde", afternoon]].filter((part) => part[1].length > 0);
+  byId("hours").replaceChildren(...parts.map(([name, partHours]) =>
+    h("div", {}, h("p", {}, name), h("div", { class: "hour-row" }, ...partHours.map(createHour))),
   ));
 }
 
@@ -68,7 +94,7 @@ function renderSummary() {
   byId("summary-when").textContent = selectedHour ? formatDateTime(selectedHour) : "Elige un día y una hora";
   byId("summary-service").textContent = service ? `${service.name}, ${service.minutes} minutos` : "";
   byId("summary-mode").textContent = MODE_LABELS[getMode()];
-  byId("summary-price").textContent = service ? `$${(service.price_cents / 100).toFixed(2)}` : "";
+  byId("summary-price").textContent = service ? formatPrice(service) : "";
   byId("book-button").disabled = !selectedHour || sending;
   byId("simulate").hidden = !IS_DEMO || !selectedHour;
 }
@@ -101,9 +127,7 @@ function chooseDay(event) {
   if (!button) return;
   selectedDay = button.dataset.day;
   selectedHour = null;
-  const { scrollLeft } = byId("days");
   renderCalendar();
-  byId("days").scrollLeft = scrollLeft;
   document.querySelector(`[data-day="${selectedDay}"]`).focus({ preventScroll: true });
 }
 
@@ -125,6 +149,13 @@ function chooseNextHour() {
   requestId = crypto.randomUUID();
   renderCalendar();
   byId("book").scrollIntoView();
+}
+
+function chooseService(event) {
+  const link = event.target.closest("[data-service]");
+  if (!link) return;
+  document.querySelector(`input[name=service][value="${Number(link.dataset.service)}"]`).checked = true;
+  renderSummary();
 }
 
 // ---------- booking ----------
@@ -219,7 +250,7 @@ async function copyCode() {
 function bookAnother() {
   byId("form-step").hidden = false;
   byId("done-step").hidden = true;
-  byId("days").scrollIntoView({ block: "center" });
+  byId("book").scrollIntoView();
 }
 
 // ---------- my appointment ----------
@@ -282,6 +313,8 @@ async function cancelAppointment() {
 
 async function start() {
   byId("demo-bar").hidden = !IS_DEMO;
+  startMenu();
+  startBreathe();
   byId("consent-text").textContent = IS_DEMO
     ? "Acepto que se guarden mis datos para la cita. En esta demo se quedan en mi navegador."
     : "Acepto que se guarden mi nombre y celular para organizar esta cita.";
@@ -292,7 +325,8 @@ async function start() {
   byId("days").addEventListener("click", chooseDay);
   byId("hours").addEventListener("click", chooseHour);
   byId("next-hour-button").addEventListener("click", chooseNextHour);
-  byId("service").addEventListener("change", renderSummary);
+  byId("services").addEventListener("change", renderSummary);
+  byId("service-list").addEventListener("click", chooseService);
   for (const input of document.querySelectorAll("input[name=mode]")) input.addEventListener("change", renderSummary);
   form.addEventListener("submit", sendAppointment);
   byId("simulate").addEventListener("click", simulateOtherPatient);
@@ -303,7 +337,8 @@ async function start() {
 
   try {
     services = await api.getServices();
-    byId("service").replaceChildren(...services.map((service) => h("option", { value: service.id }, service.name)));
+    renderServiceCards(services);
+    renderServiceOptions(services);
     await loadHours();
   } catch (error) {
     const retry = h("button", { class: "btn", type: "button" }, "Intentar otra vez");

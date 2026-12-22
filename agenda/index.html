@@ -26,32 +26,91 @@
   <a href="panel.html">Panel de la psicóloga</a>
 </div>
 
-<header class="wrap site-head">
-  <a class="brand" href="#top"><span class="mark" aria-hidden="true">A</span><span>Psic. Ana Ejemplo</span></a>
-  <nav aria-label="Secciones">
-    <a href="#book">Agendar</a>
-    <a href="#my-appointment">Ver mi cita</a>
-    <a href="#questions">Preguntas</a>
-  </nav>
+<header class="site-head night">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">A</span><span>Psic. Ana Ejemplo</span></a>
+    <nav id="menu" aria-label="Secciones">
+      <a href="#services-title">Servicios</a>
+      <a href="#about">Sobre mí</a>
+      <a href="#first-session">Primera sesión</a>
+      <a href="#questions">Preguntas</a>
+      <a href="#my-appointment">Ver mi cita</a>
+    </nav>
+    <a class="btn primary small" href="#book">Agendar</a>
+    <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-icon" aria-hidden="true"></span>Menú</button>
+  </div>
 </header>
 
 <main>
-  <section class="hero" id="top">
+  <section class="hero night" id="top">
+    <picture>
+      <source media="(max-width: 860px)" srcset="img/hero-phone.webp">
+      <img src="img/hero.webp" alt="Consultorio con un sofá azul, una silla junto a la ventana y plantas" width="1900" height="1418" fetchpriority="high">
+    </picture>
     <div class="wrap">
-      <div>
-        <h1>Un espacio tranquilo para escucharte y acompañarte</h1>
-        <p class="lead">Terapia psicológica para personas, parejas y familias. Elige tu hora en el calendario y reserva en pocos pasos.</p>
+      <h1>Un espacio tranquilo para escucharte y acompañarte</h1>
+      <p class="lead">Terapia psicológica para personas, parejas y familias. En Machala o por videollamada.</p>
+      <div class="hero-buttons">
         <a class="btn primary" href="#book">Agendar una cita</a>
-        <p class="next-hour" id="next-hour" hidden>Próxima hora libre: <button class="text-button" id="next-hour-button" type="button"></button></p>
+        <a class="btn" href="#first-session">Cómo es la primera sesión</a>
       </div>
-      <div class="arch"><img src="img/chairs.svg" alt="" width="360" height="450"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="strip">
+      <div id="next-hour" hidden><dt>Próxima hora libre</dt><dd><button class="text-button" id="next-hour-button" type="button"></button></dd></div>
+      <div><dt>Atención</dt><dd>Lunes a viernes, de 9:00 a 12:00 y de 15:00 a 18:00. Sábado en la mañana.</dd></div>
+      <div><dt>Modalidad</dt><dd>Presencial en Machala u online desde donde estés.</dd></div>
+    </dl>
+  </div>
+
+  <section class="band services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">¿Con quién vienes?</h2>
+      <p class="lead">Elige el tipo de sesión y busca una hora que te sirva.</p>
+      <ul class="service-list" id="service-list"></ul>
+    </div>
+  </section>
+
+  <section class="about night" id="about" aria-labelledby="about-title">
+    <img src="img/office.webp" alt="Rincón del consultorio con una silla, una lámpara y plantas" width="880" height="1100" loading="lazy">
+    <div class="about-text">
+      <h2 id="about-title">Hola, soy Ana</h2>
+      <p>Acompaño a personas, parejas y familias cuando algo pesa más de la cuenta. En la consulta hay tiempo, preguntas y un plan que armamos juntos.</p>
+      <p>Vamos a tu ritmo. Puedes hacer preguntas, cambiar de tema o parar cuando lo necesites.</p>
+      <h3>Lo que más trabajamos</h3>
+      <ul class="topics">
+        <li>Ansiedad y estrés</li>
+        <li>Duelo y pérdidas</li>
+        <li>Autoestima</li>
+        <li>Conflictos de pareja</li>
+        <li>Crianza y límites</li>
+        <li>Cambios de vida</li>
+      </ul>
+      <p class="signature" aria-hidden="true">Ana Ejemplo</p>
+    </div>
+  </section>
+
+  <section class="band first" id="first-session" aria-labelledby="first-title">
+    <div class="wrap">
+      <img class="arch" src="img/door.webp" alt="Sala con un sofá y una mesa redonda, vista desde la puerta" width="808" height="1364" loading="lazy">
+      <div>
+        <h2 id="first-title">Tu primera sesión</h2>
+        <ol class="steps">
+          <li><h3>Eliges tu hora</h3><p>Reservas aquí en dos minutos y recibes un código. No tienes que explicar el motivo.</p></li>
+          <li><h3>Nos conocemos</h3><p>Cuentas lo que quieras contar. Yo te explico cómo trabajo y qué es confidencial.</p></li>
+          <li><h3>Decides si sigues</h3><p>Al final acordamos objetivos y cada cuánto vernos. Si prefieres pensarlo, está bien.</p></li>
+        </ol>
+        <a class="btn primary" href="#book">Elegir mi hora</a>
+      </div>
     </div>
   </section>
 
   <section class="band alt" id="book" aria-labelledby="book-title">
     <div class="wrap">
       <h2 id="book-title">Agenda tu cita</h2>
-      <p class="lead">Las horas ocupadas salen tachadas. Horario de Ecuador.</p>
+      <p class="lead">Toca un día y una hora. Las ocupadas salen tachadas. Horario de Ecuador.</p>
       <div class="book-grid">
         <div>
           <fieldset class="group">
@@ -61,13 +120,16 @@
               <label class="choice"><input type="radio" name="mode" value="online"> <span>Online</span></label>
             </div>
           </fieldset>
-          <div class="group field">
-            <label for="service">Servicio</label>
-            <select id="service"></select>
-          </div>
+          <fieldset class="group">
+            <legend>Servicio</legend>
+            <div class="choices" id="services"></div>
+          </fieldset>
           <div class="group">
             <h3 id="days-title">Día</h3>
-            <div class="days" id="days" role="group" aria-labelledby="days-title"></div>
+            <div class="calendar">
+              <div class="weekdays" aria-hidden="true"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
+              <div class="days-grid" id="days" role="group" aria-labelledby="days-title"></div>
+            </div>
           </div>
           <div class="group">
             <h3 id="hours-title">Hora</h3>
@@ -76,7 +138,7 @@
           <button class="text-button" id="simulate" type="button" hidden>Probar: otra persona reserva esta hora antes que yo</button>
         </div>
 
-        <aside class="summary" aria-labelledby="summary-title">
+        <aside class="summary night" aria-labelledby="summary-title">
           <div id="form-step">
             <h3 id="summary-title">Tu cita</h3>
             <dl class="facts">
@@ -117,6 +179,20 @@
     </div>
   </section>
 
+  <section class="breathe night" id="breathe" aria-labelledby="breathe-title">
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="sea"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="wrap">
+      <h2 id="breathe-title">Respira un minuto</h2>
+      <p class="lead">El sol sube: inhala. El sol baja: exhala. Son seis respiraciones lentas.</p>
+      <p class="breathe-now" id="breathe-text" aria-live="polite">Cuando quieras</p>
+      <button class="btn primary" id="breathe-button" type="button">Empezar</button>
+      <p class="hint">Si te mareas, para y respira normal. Es un ejercicio de calma, no reemplaza una terapia.</p>
+    </div>
+  </section>
+
   <section class="band" id="my-appointment" aria-labelledby="mine-title">
     <div class="wrap mine-grid">
       <div>
@@ -146,10 +222,11 @@
   </section>
 
   <section class="band alt" id="questions" aria-labelledby="questions-title">
-    <div class="wrap mine-grid">
-      <h2 id="questions-title">Preguntas frecuentes</h2>
+    <div class="wrap questions-grid">
+      <img src="img/sofa.webp" alt="Sofá azul del consultorio con un cojín dorado" width="960" height="848" loading="lazy">
       <div class="questions">
-        <details open><summary>¿Cómo es la primera sesión?</summary><p>Cuentas qué te trajo y qué esperas. No hace falta llegar con todo claro. Al final acuerdan cómo seguir.</p></details>
+        <h2 id="questions-title">Preguntas frecuentes</h2>
+        <details open><summary>¿Cada cuánto son las sesiones?</summary><p>Lo normal es empezar con una por semana. Después se espacian según cómo te vayas sintiendo.</p></details>
         <details><summary>¿Lo que cuento es confidencial?</summary><p>Sí, se maneja con reserva profesional. Las excepciones que pide la ley se explican en la primera sesión.</p></details>
         <details><summary>¿Qué datos guarda esta página?</summary><p id="privacy-text"></p></details>
         <details><summary>¿Qué necesito para una sesión online?</summary><p>Internet estable, audífonos si tienes y un lugar donde puedas hablar con tranquilidad.</p></details>
@@ -158,9 +235,27 @@
   </section>
 </main>
 
-<footer class="wrap footer">
-  <p class="urgent"><strong>Si estás en una crisis o puedes hacerte daño, no esperes a una cita.</strong> En Ecuador llama al 911. En otro país, al número de emergencias.</p>
-  <p>Hecho por <a href="https://fusionxp.github.io/" target="_blank" rel="noopener noreferrer">Joel Serrano</a>. Los textos y precios son de ejemplo.</p>
+<footer class="footer night">
+  <div class="wrap">
+    <p class="urgent"><strong>Si estás en una crisis o puedes hacerte daño, no esperes a una cita.</strong> En Ecuador llama al 911. En otro país, al número de emergencias.</p>
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top"><span class="mark" aria-hidden="true">A</span><span>Psic. Ana Ejemplo</span></a>
+        <p>Terapia para personas, parejas y familias.</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <a href="#book">Agendar una cita</a>
+        <a href="#my-appointment">Ver o cancelar mi cita</a>
+        <a href="#questions">Preguntas frecuentes</a>
+      </nav>
+      <div>
+        <p>Machala, El Oro</p>
+        <p>Lunes a viernes, de 9:00 a 12:00 y de 15:00 a 18:00</p>
+        <p>Sábado, de 9:00 a 12:00</p>
+      </div>
+    </div>
+    <p class="small-print">Consulta, textos y precios inventados para una demo. Hecho por <a href="https://fusionxp.github.io/" target="_blank" rel="noopener noreferrer">Joel Serrano</a>. <a href="credits.html">Créditos de las fotos</a></p>
+  </div>
 </footer>
 
 <p class="toast" id="toast" role="status"></p>
