@@ -16,7 +16,7 @@ css/404.css         Styles of the 404 page
 js/boot.js          Adds the "js" class to <html> before the first paint
 js/main.js          Behavior of the main page
 js/devlog.js        Project filter of the devlog
-img/                Images (covers of the project cards are SVG, JPG or PNG)
+img/                Images (covers of the project cards are SVG, JPG or PNG; cover-*-phone.jpg is for small screens)
 comanda/            Comanda, ordering system (its own README, tests and database)
 agenda/             Agenda, appointment booking (its own README, tests and database)
 ```
