@@ -16,7 +16,7 @@ css/404.css         Styles of the 404 page
 js/boot.js          Adds the "js" class to <html> before the first paint
 js/main.js          Behavior of the main page
 js/devlog.js        Project filter of the devlog
-img/                Images (covers of the project cards are SVG or JPG)
+img/                Images (covers of the project cards are SVG, JPG or PNG)
 ```
 
 ## Projects

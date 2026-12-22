@@ -530,7 +530,8 @@ section {
 }
 
 .cover-kotoba {
-  background: url(../img/kotoba.svg) center / cover, linear-gradient(135deg, #2d6a4f, #95d5b2);
+  background: url(../img/kotoba.png) center / cover, linear-gradient(135deg, #2d6a4f, #95d5b2);
+  image-rendering: pixelated;
 }
 
 .cover-marea {
