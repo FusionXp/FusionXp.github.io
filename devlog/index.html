@@ -27,265 +27,269 @@
 
 
   <nav>
-    <a href="../" class="logo" aria-label="FusionXp, volver al portafolio">Fusion<span>Xp</span></a>
-    <a href="../" class="back-link">← Volver al portafolio</a>
+    <a href="../" class="logo" aria-label="FusionXp, volver al portafolio" data-en-label="FusionXp, back to the portfolio">Fusion<span>Xp</span></a>
+    <a href="../" class="back-link" data-en="← Back to the portfolio">← Volver al portafolio</a>
+    <div class="languages" role="group" aria-label="Idioma" data-en-label="Language">
+      <button type="button" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
   </nav>
 
   <header>
     <div class="grid-floor"></div>
     <span class="jp">開発日誌</span>
     <h1>DEVLOG</h1>
-    <p>Así voy creando mis juegos y apps, paso a paso: lo que hice, cómo lo hice y lo que aprendí en el camino.</p>
+    <p data-en="How I make my games and apps, step by step: what I did, how I did it, and what I learned along the way.">Así voy creando mis juegos y apps, paso a paso: lo que hice, cómo lo hice y lo que aprendí en el camino.</p>
   </header>
 
   <div class="filters">
-    <button class="filter active" aria-pressed="true" data-filter="all" type="button">Todos</button>
+    <button class="filter active" aria-pressed="true" data-filter="all" type="button" data-en="All">Todos</button>
     <button class="filter" data-filter="backrooms" type="button" aria-pressed="false">Backrooms</button>
     <button class="filter" data-filter="gourmet" type="button" aria-pressed="false">Tradición Gourmet</button>
     <button class="filter" data-filter="kotoba" type="button" aria-pressed="false">Kotoba no Mura</button>
     <button class="filter" data-filter="marea" type="button" aria-pressed="false">Última Marea</button>
     <button class="filter" data-filter="comanda" type="button" aria-pressed="false">Comanda</button>
     <button class="filter" data-filter="agenda" type="button" aria-pressed="false">Agenda</button>
-    <button class="filter" data-filter="portfolio" type="button" aria-pressed="false">Portafolio</button>
+    <button class="filter" data-filter="portfolio" type="button" aria-pressed="false" data-en="Portfolio">Portafolio</button>
   </div>
 
   <main>
 
     <article class="entry" data-project="agenda">
-      <img src="../img/agenda.jpg" alt="Agenda: portada de una consulta psicológica con un sofá azul y plantas">
+      <img src="../img/agenda.jpg" alt="Agenda: portada de una consulta psicológica con un sofá azul y plantas" data-en-alt="Agenda: home page of a psychology practice with a blue sofa and plants">
       <div class="content">
         <div class="meta">
-          <span class="date">21 DIC 2026</span>
+          <span class="date" data-en="DEC 21, 2026">21 DIC 2026</span>
           <span class="tag">Agenda</span>
         </div>
-        <h2>Agenda: citas sin choques de horario</h2>
-        <p>Empezó como un boceto para una consulta psicológica. Ahora es un sistema completo, con una demo donde la psicóloga y los pacientes son inventados.</p>
+        <h2 data-en="Agenda: appointments that never clash">Agenda: citas sin choques de horario</h2>
+        <p data-en="It started as a sketch for a psychology practice. Now it is a complete system, with a demo where the psychologist and the patients are made up.">Empezó como un boceto para una consulta psicológica. Ahora es un sistema completo, con una demo donde la psicóloga y los pacientes son inventados.</p>
         <ul>
-          <li>Página completa de la consulta: servicios, precios y cómo es la primera sesión</li>
-          <li>Calendario de tres semanas con las horas libres y ocupadas</li>
-          <li>Ejercicio de respiración de un minuto, guiado por un sol que sube y baja</li>
-          <li>Un código privado para ver o cancelar la cita</li>
-          <li>Panel con login para confirmar, bloquear horas y borrar datos de pacientes</li>
-          <li>Botón para probar qué pasa si dos personas quieren la misma hora</li>
+          <li data-en="A full page for the practice: services, prices and what the first session is like">Página completa de la consulta: servicios, precios y cómo es la primera sesión</li>
+          <li data-en="A three-week calendar with free and taken hours">Calendario de tres semanas con las horas libres y ocupadas</li>
+          <li data-en="A one-minute breathing exercise, guided by a sun that rises and sets">Ejercicio de respiración de un minuto, guiado por un sol que sube y baja</li>
+          <li data-en="A private code to see or cancel the appointment">Un código privado para ver o cancelar la cita</li>
+          <li data-en="A panel with login to confirm, block hours and delete patient data">Panel con login para confirmar, bloquear horas y borrar datos de pacientes</li>
+          <li data-en="A button to test what happens when two people want the same hour">Botón para probar qué pasa si dos personas quieren la misma hora</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> la mejor forma de proteger un dato es no pedirlo. Por eso la página nunca pregunta el motivo de la consulta.</div>
-        <a href="https://fusionxp.github.io/agenda/" target="_blank" rel="noopener noreferrer" class="link-button">Probar la demo</a>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; the best way to protect a piece of data is not to ask for it. That is why the page never asks the reason for the visit."><b>Lo que aprendí:</b> la mejor forma de proteger un dato es no pedirlo. Por eso la página nunca pregunta el motivo de la consulta.</div>
+        <a href="https://fusionxp.github.io/agenda/" target="_blank" rel="noopener noreferrer" class="link-button" data-en="Try the demo">Probar la demo</a>
       </div>
     </article>
 
     <article class="entry" data-project="comanda">
-      <img src="../img/comanda.jpg" alt="Comanda: una hamburguesa junto a dos celulares con el menú de la pollería y el de la hamburguesería">
+      <img src="../img/comanda.jpg" alt="Comanda: una hamburguesa junto a dos celulares con el menú de la pollería y el de la hamburguesería" data-en-alt="Comanda: a burger next to two phones with the menus of the chicken place and the burger place">
       <div class="content">
         <div class="meta">
-          <span class="date">21 DIC 2026</span>
+          <span class="date" data-en="DEC 21, 2026">21 DIC 2026</span>
           <span class="tag">Comanda</span>
         </div>
-        <h2>Comanda: un sistema de pedidos para muchos locales</h2>
-        <p>Después de Tradición Gourmet quería algo que no tuviera que hacer desde cero para cada negocio. Comanda es un solo sistema que cambia de menú, colores y precios. La demo tiene una pollería y una hamburguesería inventadas.</p>
+        <h2 data-en="Comanda: one ordering system for many shops">Comanda: un sistema de pedidos para muchos locales</h2>
+        <p data-en="After Tradición Gourmet I wanted something I would not have to build from scratch for every business. Comanda is a single system that changes its menu, colors and prices. The demo has a made-up chicken place and a made-up burger place.">Después de Tradición Gourmet quería algo que no tuviera que hacer desde cero para cada negocio. Comanda es un solo sistema que cambia de menú, colores y precios. La demo tiene una pollería y una hamburguesería inventadas.</p>
         <ul>
-          <li>Menú con fotos grandes, carrito y pedido por WhatsApp con código</li>
-          <li>Cambias de sección o de local al instante, sin recargar la página</li>
-          <li>Panel donde los pedidos cuelgan como comandas de cocina</li>
-          <li>El dueño cambia precios, marca productos agotados y abre o cierra el local</li>
-          <li>Base de datos en PostgreSQL que calcula el total, para que nadie cambie un precio desde el navegador</li>
+          <li data-en="Menu with big photos, a cart, and orders sent on WhatsApp with a code">Menú con fotos grandes, carrito y pedido por WhatsApp con código</li>
+          <li data-en="Switch section or shop instantly, without reloading the page">Cambias de sección o de local al instante, sin recargar la página</li>
+          <li data-en="A panel where orders hang like kitchen tickets">Panel donde los pedidos cuelgan como comandas de cocina</li>
+          <li data-en="The owner changes prices, marks products as sold out, and opens or closes the shop">El dueño cambia precios, marca productos agotados y abre o cierra el local</li>
+          <li data-en="A PostgreSQL database works out the total, so nobody can change a price from the browser">Base de datos en PostgreSQL que calcula el total, para que nadie cambie un precio desde el navegador</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> nunca hay que confiar en lo que manda el navegador. Los precios y los permisos se revisan en la base de datos.</div>
-        <a href="https://fusionxp.github.io/comanda/" target="_blank" rel="noopener noreferrer" class="link-button">Probar la demo</a>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; never trust what the browser sends. Prices and permissions are checked in the database."><b>Lo que aprendí:</b> nunca hay que confiar en lo que manda el navegador. Los precios y los permisos se revisan en la base de datos.</div>
+        <a href="https://fusionxp.github.io/comanda/" target="_blank" rel="noopener noreferrer" class="link-button" data-en="Try the demo">Probar la demo</a>
       </div>
     </article>
 
     <article class="entry" data-project="kotoba">
-      <img src="../img/kotoba.png" alt="El pueblo de Kotoba no Mura con el konbini, la casa de Hana, el torii y el arrozal" class="pixel">
+      <img src="../img/kotoba.png" alt="El pueblo de Kotoba no Mura con el konbini, la casa de Hana, el torii y el arrozal" data-en-alt="The village of Kotoba no Mura with the konbini, Hana's house, the torii and the rice field" class="pixel">
       <div class="content">
         <div class="meta">
-          <span class="date">21 DIC 2026</span>
+          <span class="date" data-en="DEC 21, 2026">21 DIC 2026</span>
           <span class="tag">Kotoba no Mura</span>
         </div>
-        <h2>Kotoba no Mura v0.1: ¡ya se puede jugar!</h2>
-        <p>Decidí publicar mi juego para aprender japonés aunque todavía no esté terminado. La versión 0.1 ya tiene la historia completa y se puede jugar sin instalar Godot.</p>
+        <h2 data-en="Kotoba no Mura v0.1: you can play it now!">Kotoba no Mura v0.1: ¡ya se puede jugar!</h2>
+        <p data-en="I decided to release my game for learning Japanese even though it is not finished. Version 0.1 already has the whole story, and you can play it without installing Godot.">Decidí publicar mi juego para aprender japonés aunque todavía no esté terminado. La versión 0.1 ya tiene la historia completa y se puede jugar sin instalar Godot.</p>
         <ul>
-          <li>Se juega en el navegador, en PC y en el celular, sin instalar nada</li>
-          <li>Versión para descargar en Windows (un .zip de 46 MB)</li>
-          <li>12 capítulos y 46 lecciones de nivel N5 y N4: hiragana, katakana y tus primeros kanji</li>
-          <li>14 vecinos con retratos de 6 caras, horarios, fiestas y romance</li>
-          <li>Pueblo, granja, colina, montaña nevada, escuela y un viaje a Tokio</li>
+          <li data-en="Plays in the browser, on PC and phone, with nothing to install">Se juega en el navegador, en PC y en el celular, sin instalar nada</li>
+          <li data-en="A version to download for Windows (a 46 MB .zip)">Versión para descargar en Windows (un .zip de 46 MB)</li>
+          <li data-en="12 chapters and 46 lessons at N5 and N4 level: hiragana, katakana and your first kanji">12 capítulos y 46 lecciones de nivel N5 y N4: hiragana, katakana y tus primeros kanji</li>
+          <li data-en="14 neighbors with 6-expression portraits, schedules, festivals and romance">14 vecinos con retratos de 6 caras, horarios, fiestas y romance</li>
+          <li data-en="A village, a farm, a hill, a snowy mountain, a school and a trip to Tokyo">Pueblo, granja, colina, montaña nevada, escuela y un viaje a Tokio</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> a exportar un juego de Godot para la web (la versión monohilo, que es la que funciona en GitHub Pages) y para Windows, y a hacerle una página propia al juego con su descarga.</div>
-        <a href="https://fusionxp.github.io/kotoba-no-mura/" target="_blank" rel="noopener noreferrer" class="link-button">Jugar ahora</a>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; how to export a Godot game for the web (the single-threaded build, which is the one that works on GitHub Pages) and for Windows, and how to give the game its own page with a download."><b>Lo que aprendí:</b> a exportar un juego de Godot para la web (la versión monohilo, que es la que funciona en GitHub Pages) y para Windows, y a hacerle una página propia al juego con su descarga.</div>
+        <a href="https://fusionxp.github.io/kotoba-no-mura/" target="_blank" rel="noopener noreferrer" class="link-button" data-en="Play now">Jugar ahora</a>
       </div>
     </article>
 
     <article class="entry" data-project="marea">
-      <img src="../img/ultima-marea.svg" class="marea-art" alt="Ilustración de Última Marea: una isla con un faro al atardecer y un barco">
+      <img src="../img/ultima-marea.svg" class="marea-art" alt="Ilustración de Última Marea: una isla con un faro al atardecer y un barco" data-en-alt="Illustration of Última Marea: an island with a lighthouse at sunset and a boat">
       <div class="content">
         <div class="meta">
-          <span class="date">21 DIC 2026</span>
+          <span class="date" data-en="DEC 21, 2026">21 DIC 2026</span>
           <span class="tag">Última Marea</span>
         </div>
-        <h2>Última Marea: lo cerré y lo subí a GitHub</h2>
-        <p>Quería probar un motor nuevo y hacer un juego de supervivencia con historia. Nico naufraga con su gato Bigotes cuando el barco <b>El Gaviota</b> se hunde en una tormenta, y despierta en una isla. Lo hice en Unity 6 con HDRP.</p>
+        <h2 data-en="Última Marea: I closed it and put it on GitHub">Última Marea: lo cerré y lo subí a GitHub</h2>
+        <p data-en="I wanted to try a new engine and make a survival game with a story. Nico is shipwrecked with his cat Bigotes when their boat, &lt;b&gt;El Gaviota&lt;/b&gt;, sinks in a storm, and he wakes up on an island. I made it in Unity 6 with HDRP.">Quería probar un motor nuevo y hacer un juego de supervivencia con historia. Nico naufraga con su gato Bigotes cuando el barco <b>El Gaviota</b> se hunde en una tormenta, y despierta en una isla. Lo hice en Unity 6 con HDRP.</p>
         <ul>
-          <li>Una isla generada por código: playas, río, laguna, selva con niebla, manglar, cuevas, un faro y un búnker en ruinas</li>
-          <li>Hambre, sed, calor y vida, día y noche, mareas y fabricación de herramientas, fogata, refugio y radio</li>
-          <li>Bigotes te guía, y los diarios se borran si el agua los alcanza antes de que los leas</li>
-          <li>Cuerpo y manos en primera persona con un sistema propio</li>
+          <li data-en="An island generated by code: beaches, a river, a lagoon, a misty jungle, mangroves, caves, a lighthouse and a ruined bunker">Una isla generada por código: playas, río, laguna, selva con niebla, manglar, cuevas, un faro y un búnker en ruinas</li>
+          <li data-en="Hunger, thirst, heat and health, day and night, tides, and crafting tools, a campfire, a shelter and a radio">Hambre, sed, calor y vida, día y noche, mareas y fabricación de herramientas, fogata, refugio y radio</li>
+          <li data-en="Bigotes guides you, and the journals are erased if the water reaches them before you read them">Bigotes te guía, y los diarios se borran si el agua los alcanza antes de que los leas</li>
+          <li data-en="First-person body and hands with my own system">Cuerpo y manos en primera persona con un sistema propio</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> a terminar también es saber cerrar. El proyecto tenía demasiados errores y gastaba mucho de mi tiempo y mi suscripción. Lo dejo como un prototipo sin terminar, con mi código y mis recursos, y sigo con lo siguiente.</div>
-        <a href="https://github.com/FusionXp/ultima-marea" target="_blank" rel="noopener noreferrer" class="link-button">Ver en GitHub</a>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; knowing when to close a project is part of finishing. This one had too many bugs and took too much of my time and my subscription. I leave it as an unfinished prototype, with my code and my assets, and move on to the next one."><b>Lo que aprendí:</b> a terminar también es saber cerrar. El proyecto tenía demasiados errores y gastaba mucho de mi tiempo y mi suscripción. Lo dejo como un prototipo sin terminar, con mi código y mis recursos, y sigo con lo siguiente.</div>
+        <a href="https://github.com/FusionXp/ultima-marea" target="_blank" rel="noopener noreferrer" class="link-button" data-en="View on GitHub">Ver en GitHub</a>
       </div>
     </article>
 
     <article class="entry" data-project="portfolio">
-      <img src="../img/preview.png" alt="Portafolio FusionXp">
+      <img src="../img/preview.png" alt="Portafolio FusionXp" data-en-alt="FusionXp portfolio">
       <div class="content">
         <div class="meta">
-          <span class="date">14 DIC 2026</span>
-          <span class="tag">Portafolio</span>
+          <span class="date" data-en="DEC 14, 2026">14 DIC 2026</span>
+          <span class="tag" data-en="Portfolio">Portafolio</span>
         </div>
-        <h2>Nace mi portafolio y mi ronin</h2>
-        <p>Quería un solo lugar para mostrar todo lo que he creado, así que hice esta página con estilo gamer y detalles japoneses, que son las dos cosas que más me representan.</p>
+        <h2 data-en="My portfolio and my ronin are born">Nace mi portafolio y mi ronin</h2>
+        <p data-en="I wanted one place to show everything I have made, so I built this page with a gamer style and Japanese details, the two things that represent me most.">Quería un solo lugar para mostrar todo lo que he creado, así que hice esta página con estilo gamer y detalles japoneses, que son las dos cosas que más me representan.</p>
         <ul>
-          <li>Tarjetas de proyectos que se voltean al pasar el mouse</li>
-          <li>Animaciones al bajar, pétalos de sakura y una rejilla neón</li>
-          <li>Mi avatar: un ronin en pixel art que diseñé para la página</li>
-          <li>Una sección de servicios con formulario para cotizar</li>
+          <li data-en="Project cards that flip when you hover over them">Tarjetas de proyectos que se voltean al pasar el mouse</li>
+          <li data-en="Scroll animations, sakura petals and a neon grid">Animaciones al bajar, pétalos de sakura y una rejilla neón</li>
+          <li data-en="My avatar: a pixel art ronin I designed for the page">Mi avatar: un ronin en pixel art que diseñé para la página</li>
+          <li data-en="A services section with a form to ask for a quote">Una sección de servicios con formulario para cotizar</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> cómo publicar una página en GitHub Pages, cómo hacer que se vea una imagen al compartir el link y cómo recibir formularios sin tener un servidor.</div>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; how to publish a site on GitHub Pages, how to show an image when the link is shared, and how to receive forms without a server."><b>Lo que aprendí:</b> cómo publicar una página en GitHub Pages, cómo hacer que se vea una imagen al compartir el link y cómo recibir formularios sin tener un servidor.</div>
       </div>
     </article>
 
     <article class="entry" data-project="kotoba">
-      <img src="../img/kotoba.svg" alt="Ilustración de Kotoba no Mura" class="pixel">
+      <img src="../img/kotoba.svg" alt="Ilustración de Kotoba no Mura" data-en-alt="Illustration of Kotoba no Mura" class="pixel">
       <div class="content">
         <div class="meta">
           <span class="date">NOV 2026</span>
           <span class="tag">Kotoba no Mura</span>
         </div>
-        <h2>Kotoba no Mura: la idea</h2>
-        <p>Estoy aprendiendo japonés desde cero y pensé: ¿por qué no aprenderlo jugando? Así nació <b>Kotoba no Mura</b> (言葉の村), "La aldea de las palabras".</p>
+        <h2 data-en="Kotoba no Mura: the idea">Kotoba no Mura: la idea</h2>
+        <p data-en="I am learning Japanese from zero and thought: why not learn it by playing? That is how &lt;b&gt;Kotoba no Mura&lt;/b&gt; (言葉の村), &quot;The village of words&quot;, was born.">Estoy aprendiendo japonés desde cero y pensé: ¿por qué no aprenderlo jugando? Así nació <b>Kotoba no Mura</b> (言葉の村), "La aldea de las palabras".</p>
         <ul>
-          <li>Pixel art y ambiente tranquilo, estilo juego de granja</li>
-          <li>Tú eliges el nombre y la apariencia de tu personaje</li>
-          <li>Los aldeanos tienen su propia historia y los vas conociendo a medida que mejoras tu japonés</li>
-          <li>Se podrá jugar en la web, en PC y en el celular, sin instalar nada</li>
+          <li data-en="Pixel art and a calm mood, like a farming game">Pixel art y ambiente tranquilo, estilo juego de granja</li>
+          <li data-en="You choose your character's name and looks">Tú eliges el nombre y la apariencia de tu personaje</li>
+          <li data-en="The villagers have their own stories, and you get to know them as your Japanese improves">Los aldeanos tienen su propia historia y los vas conociendo a medida que mejoras tu japonés</li>
+          <li data-en="It will be playable on the web, on PC and phone, with nothing to install">Se podrá jugar en la web, en PC y en el celular, sin instalar nada</li>
         </ul>
-        <div class="learned"><b>Estado:</b> la versión 0.1 ya se puede jugar en el navegador y en Windows (mira la entrada del 21 de diciembre).</div>
-        <a href="https://fusionxp.github.io/kotoba-no-mura/" target="_blank" rel="noopener noreferrer" class="link-button">Ver la página</a>
+        <div class="learned" data-en="&lt;b&gt;Status:&lt;/b&gt; version 0.1 is now playable in the browser and on Windows (see the December 21 entry)."><b>Estado:</b> la versión 0.1 ya se puede jugar en el navegador y en Windows (mira la entrada del 21 de diciembre).</div>
+        <a href="https://fusionxp.github.io/kotoba-no-mura/" target="_blank" rel="noopener noreferrer" class="link-button" data-en="View the site">Ver la página</a>
       </div>
     </article>
 
     <article class="entry" data-project="backrooms">
-      <img src="../img/devlog/beta04.jpg" alt="Backrooms Nivel 3 Luces Apagadas">
+      <img src="../img/devlog/beta04.jpg" alt="Backrooms Nivel 3 Luces Apagadas" data-en-alt="Backrooms Level 3, Lights Out">
       <div class="content">
         <div class="meta">
-          <span class="date">28 NOV 2026</span>
+          <span class="date" data-en="NOV 28, 2026">28 NOV 2026</span>
           <span class="tag">Backrooms</span>
         </div>
-        <h2>Beta 0.4: así creé Luces Apagadas</h2>
-        <p>Para este nivel quería algo mucho más psicológico, pero sin dejar de ser fiel a la idea de los Backrooms. Antes de programar una sola línea, escribí la idea completa del nivel.</p>
+        <h2 data-en="Beta 0.4: how I made Lights Out">Beta 0.4: así creé Luces Apagadas</h2>
+        <p data-en="For this level I wanted something much more psychological that still stayed true to the idea of the Backrooms. Before writing a single line of code, I wrote down the whole idea of the level.">Para este nivel quería algo mucho más psicológico, pero sin dejar de ser fiel a la idea de los Backrooms. Antes de programar una sola línea, escribí la idea completa del nivel.</p>
         <ul>
-          <li>Oscuridad total: un laberinto de concreto sin una sola luz</li>
-          <li>Los Imitadores: solo se ven con la visión nocturna y se mueven cuando dejas de mirarlos</li>
-          <li>Voces que te llaman con tu propia voz para que las sigas</li>
-          <li>Tres radios que dictan un código para escapar en el ascensor</li>
-          <li>Barras de luz para lanzar y una cámara que rebobina para ver lo que te seguía</li>
+          <li data-en="Total darkness: a concrete maze without a single light">Oscuridad total: un laberinto de concreto sin una sola luz</li>
+          <li data-en="The Mimics: you only see them with night vision, and they move when you look away">Los Imitadores: solo se ven con la visión nocturna y se mueven cuando dejas de mirarlos</li>
+          <li data-en="Voices that call you with your own voice so you follow them">Voces que te llaman con tu propia voz para que las sigas</li>
+          <li data-en="Three radios that read out a code to escape in the elevator">Tres radios que dictan un código para escapar en el ascensor</li>
+          <li data-en="Glow sticks to throw, and a camera that rewinds to show what was following you">Barras de luz para lanzar y una cámara que rebobina para ver lo que te seguía</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> a veces da más miedo lo que no ves. Quitar la luz me obligó a contar todo con sonido.</div>
-        <a href="https://fusionxp.github.io/Backrooms/" target="_blank" rel="noopener noreferrer" class="link-button">Jugar la beta</a>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; sometimes what you cannot see is scarier. Taking the light away made me tell everything with sound."><b>Lo que aprendí:</b> a veces da más miedo lo que no ves. Quitar la luz me obligó a contar todo con sonido.</div>
+        <a href="https://fusionxp.github.io/Backrooms/" target="_blank" rel="noopener noreferrer" class="link-button" data-en="Play the beta">Jugar la beta</a>
       </div>
     </article>
 
     <article class="entry" data-project="backrooms">
-      <img src="../img/devlog/beta03.jpg" alt="Backrooms Nivel 2 Las Piscinas">
+      <img src="../img/devlog/beta03.jpg" alt="Backrooms Nivel 2 Las Piscinas" data-en-alt="Backrooms Level 2, the Poolrooms">
       <div class="content">
         <div class="meta">
-          <span class="date">28 NOV 2026</span>
+          <span class="date" data-en="NOV 28, 2026">28 NOV 2026</span>
           <span class="tag">Backrooms</span>
         </div>
-        <h2>Beta 0.3: bajando a Las Piscinas</h2>
-        <p>Después de dos niveles de pasillos y concreto quería un cambio total de ambiente: agua, azulejos blancos y un silencio que incomoda.</p>
+        <h2 data-en="Beta 0.3: down to the Poolrooms">Beta 0.3: bajando a Las Piscinas</h2>
+        <p data-en="After two levels of corridors and concrete I wanted a complete change of mood: water, white tiles and an uncomfortable silence.">Después de dos niveles de pasillos y concreto quería un cambio total de ambiente: agua, azulejos blancos y un silencio que incomoda.</p>
         <ul>
-          <li>Puedes bucear y esconderte en lo alto</li>
-          <li>Hay que encontrar las válvulas y el desagüe para salir</li>
-          <li>Nueva criatura: el Ahogado</li>
+          <li data-en="You can dive and hide up high">Puedes bucear y esconderte en lo alto</li>
+          <li data-en="You have to find the valves and the drain to get out">Hay que encontrar las válvulas y el desagüe para salir</li>
+          <li data-en="New creature: the Drowned">Nueva criatura: el Ahogado</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> un lugar que se ve tranquilo puede dar más miedo que uno oscuro.</div>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; a place that looks calm can be scarier than a dark one."><b>Lo que aprendí:</b> un lugar que se ve tranquilo puede dar más miedo que uno oscuro.</div>
       </div>
     </article>
 
     <article class="entry" data-project="backrooms">
-      <img src="../img/devlog/beta02.jpg" alt="Backrooms Nivel 1 Zona Habitable">
+      <img src="../img/devlog/beta02.jpg" alt="Backrooms Nivel 1 Zona Habitable" data-en-alt="Backrooms Level 1, the Habitable Zone">
       <div class="content">
         <div class="meta">
-          <span class="date">27 NOV 2026</span>
+          <span class="date" data-en="NOV 27, 2026">27 NOV 2026</span>
           <span class="tag">Backrooms</span>
         </div>
-        <h2>Beta 0.2: la Zona Habitable</h2>
-        <p>Con la primera beta ya publicada, empecé a leer lo que decían los jugadores y quise tomar en cuenta sus recomendaciones para el siguiente nivel.</p>
+        <h2 data-en="Beta 0.2: the Habitable Zone">Beta 0.2: la Zona Habitable</h2>
+        <p data-en="With the first beta out, I started reading what players said and wanted to use their suggestions in the next level.">Con la primera beta ya publicada, empecé a leer lo que decían los jugadores y quise tomar en cuenta sus recomendaciones para el siguiente nivel.</p>
         <ul>
-          <li>Bodegas de concreto y luces que se apagan</li>
-          <li>Oficinas que sirven de refugio</li>
-          <li>Nueva criatura: el Sonriente</li>
+          <li data-en="Concrete warehouses and lights that go out">Bodegas de concreto y luces que se apagan</li>
+          <li data-en="Offices that work as a shelter">Oficinas que sirven de refugio</li>
+          <li data-en="New creature: the Smiler">Nueva criatura: el Sonriente</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> publicar pronto y escuchar a los jugadores ayuda a mejorar el juego más rápido.</div>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; releasing early and listening to players makes the game better, faster."><b>Lo que aprendí:</b> publicar pronto y escuchar a los jugadores ayuda a mejorar el juego más rápido.</div>
       </div>
     </article>
 
     <article class="entry" data-project="backrooms">
-      <img src="../img/devlog/beta01.jpg" alt="Backrooms Nivel 0 El Lobby">
+      <img src="../img/devlog/beta01.jpg" alt="Backrooms Nivel 0 El Lobby" data-en-alt="Backrooms Level 0, The Lobby">
       <div class="content">
         <div class="meta">
           <span class="date">NOV 2026</span>
           <span class="tag">Backrooms</span>
         </div>
-        <h2>Beta 0.1: el comienzo de Backrooms</h2>
-        <p>Mi primer juego en 3D. Quería un juego de terror con puzzles, mucha tensión y un sonido que te envuelva, que además corriera bien en la mayoría de PCs.</p>
+        <h2 data-en="Beta 0.1: the start of Backrooms">Beta 0.1: el comienzo de Backrooms</h2>
+        <p data-en="My first 3D game. I wanted a horror game with puzzles, lots of tension and sound that surrounds you, and that ran well on most PCs.">Mi primer juego en 3D. Quería un juego de terror con puzzles, mucha tensión y un sonido que te envuelva, que además corriera bien en la mayoría de PCs.</p>
         <ul>
-          <li>Motor: Godot</li>
-          <li>Nivel 0, El Lobby: pasillos amarillos y alfombra húmeda</li>
-          <li>Encender 3 cajas de luz para abrir la salida</li>
-          <li>Decidí que el juego fuera gratis y lo publiqué en GitHub</li>
+          <li data-en="Engine: Godot">Motor: Godot</li>
+          <li data-en="Level 0, The Lobby: yellow corridors and damp carpet">Nivel 0, El Lobby: pasillos amarillos y alfombra húmeda</li>
+          <li data-en="Turn on 3 power boxes to open the exit">Encender 3 cajas de luz para abrir la salida</li>
+          <li data-en="I decided to make the game free and released it on GitHub">Decidí que el juego fuera gratis y lo publiqué en GitHub</li>
         </ul>
-        <div class="learned"><b>Lo que aprendí:</b> lo más difícil no es empezar un juego, es terminar algo jugable y atreverse a publicarlo.</div>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; starting a game is the easy part. The hard part is finishing something playable and daring to release it."><b>Lo que aprendí:</b> lo más difícil no es empezar un juego, es terminar algo jugable y atreverse a publicarlo.</div>
       </div>
     </article>
 
     <article class="entry" data-project="gourmet">
-      <img src="../img/devlog/web.jpg" alt="Tradición Gourmet versión web">
+      <img src="../img/devlog/web.jpg" alt="Tradición Gourmet versión web" data-en-alt="Tradición Gourmet, web version">
       <div class="content">
         <div class="meta">
           <span class="date">NOV 2026</span>
           <span class="tag">Tradición Gourmet</span>
         </div>
-        <h2>De app a página web</h2>
-        <p>La app funcionaba, pero apareció un problema real: los clientes con iPhone no podían instalarla, y en Android a muchos les daba desconfianza el aviso al instalar el APK.</p>
-        <p>La solución fue hacer una versión web de la misma tienda, publicada en GitHub Pages, que se abre en cualquier celular sin instalar nada.</p>
-        <div class="learned"><b>Lo que aprendí:</b> no basta con que algo funcione, también tiene que ser fácil de usar para el cliente.</div>
-        <a href="https://fusionxp.github.io/tradiciongourmet/" target="_blank" rel="noopener noreferrer" class="link-button">Ver la página</a>
+        <h2 data-en="From app to website">De app a página web</h2>
+        <p data-en="The app worked, but a real problem showed up: customers with an iPhone could not install it, and on Android many were put off by the warning when installing the APK.">La app funcionaba, pero apareció un problema real: los clientes con iPhone no podían instalarla, y en Android a muchos les daba desconfianza el aviso al instalar el APK.</p>
+        <p data-en="The answer was a web version of the same shop, published on GitHub Pages, that opens on any phone with nothing to install.">La solución fue hacer una versión web de la misma tienda, publicada en GitHub Pages, que se abre en cualquier celular sin instalar nada.</p>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; it is not enough for something to work. It also has to be easy for the customer."><b>Lo que aprendí:</b> no basta con que algo funcione, también tiene que ser fácil de usar para el cliente.</div>
+        <a href="https://fusionxp.github.io/tradiciongourmet/" target="_blank" rel="noopener noreferrer" class="link-button" data-en="View the site">Ver la página</a>
       </div>
     </article>
 
     <article class="entry" data-project="gourmet">
-      <img src="../img/devlog/app.jpg" alt="Tradición Gourmet app">
+      <img src="../img/devlog/app.jpg" alt="Tradición Gourmet app" data-en-alt="Tradición Gourmet app">
       <div class="content">
         <div class="meta">
           <span class="date">NOV 2026</span>
           <span class="tag">Tradición Gourmet</span>
         </div>
-        <h2>Mi primera app Android terminada</h2>
-        <p>Instalé Android Studio y me propuse hacer una app de verdad para un negocio real: Tradición Gourmet, que vende cakes de banana.</p>
+        <h2 data-en="My first finished Android app">Mi primera app Android terminada</h2>
+        <p data-en="I installed Android Studio and set out to make a proper app for a real business: Tradición Gourmet, which sells banana cakes.">Instalé Android Studio y me propuse hacer una app de verdad para un negocio real: Tradición Gourmet, que vende cakes de banana.</p>
         <ul>
-          <li>Hecha en Java con Android Studio</li>
-          <li>Carrito para elegir los cakes</li>
-          <li>Pago en efectivo o por transferencia</li>
-          <li>El pedido se envía directo al WhatsApp del negocio</li>
+          <li data-en="Made in Java with Android Studio">Hecha en Java con Android Studio</li>
+          <li data-en="A cart to choose the cakes">Carrito para elegir los cakes</li>
+          <li data-en="Payment in cash or by bank transfer">Pago en efectivo o por transferencia</li>
+          <li data-en="The order goes straight to the shop's WhatsApp">El pedido se envía directo al WhatsApp del negocio</li>
         </ul>
-        <p>Generé el APK firmado, lo probé en otro celular y funcionó. Fue mi primera app terminada.</p>
-        <div class="learned"><b>Lo que aprendí:</b> hacer algo para un negocio real te obliga a pensar como el cliente, no solo como programador.</div>
+        <p data-en="I generated the signed APK, tested it on another phone, and it worked. It was the first app I finished.">Generé el APK firmado, lo probé en otro celular y funcionó. Fue mi primera app terminada.</p>
+        <div class="learned" data-en="&lt;b&gt;What I learned:&lt;/b&gt; making something for a real business forces you to think like the customer as well as the programmer."><b>Lo que aprendí:</b> hacer algo para un negocio real te obliga a pensar como el cliente, no solo como programador.</div>
       </div>
     </article>
 
-    <p class="end-note">&gt; CONTINUARÁ...</p>
+    <p class="end-note" data-en="&amp;gt; TO BE CONTINUED...">&gt; CONTINUARÁ...</p>
 
   </main>
 
@@ -293,6 +297,7 @@
     © 2026 Joel Serrano · FusionXp · 信じ続ける
   </footer>
 
+  <script src="../js/language.js"></script>
   <script src="../js/devlog.js"></script>
 
 </body>

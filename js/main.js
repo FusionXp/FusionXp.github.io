@@ -20,14 +20,17 @@ const PETAL_COUNT = 20;
 const TOAST_MS = 4000;
 const DRAFT_KEY = 'quote-draft';
 
+// The language itself is chosen in language.js
 const PHRASES = {
   es: 'Estudiante, programador y creador de juegos y apps.',
+  en: 'Student, programmer, and maker of games and apps.',
   ja: '学生、プログラマー、そしてゲームとアプリのクリエイター。',
 };
 
 const MESSAGES = {
   routeNotFound: {
     es: 'Esa sección no existe. Te llevé al inicio.',
+    en: "That section doesn't exist. I took you back to the top.",
     ja: 'そのページは見つかりません。トップに戻りました。',
   },
 };
@@ -37,16 +40,15 @@ const hero = document.getElementById('home');
 const nav = document.getElementById('site-nav');
 const progressBar = document.getElementById('progress-bar');
 const backToTop = document.getElementById('back-to-top');
-const langToggle = document.getElementById('lang-toggle');
 const typedText = document.getElementById('typed-text');
 const modal = document.getElementById('modal');
 const quoteForm = modal.querySelector('.quote-form');
+const formLanguage = document.getElementById('form-language');
 const serviceSelect = document.getElementById('service-select');
 const thanks = document.getElementById('thanks');
 const toast = document.getElementById('toast');
 const navLinks = document.querySelectorAll('#site-nav ul a');
 
-let language = 'es';
 let typedCount = 0;
 let toastTimer = null;
 let lastFocused = null;
@@ -124,51 +126,17 @@ ROUTES.forEach(function (id) {
   sectionObserver.observe(document.getElementById(id));
 });
 
-// Language
-function setLanguage(newLanguage) {
-  language = newLanguage;
-
-  document.querySelectorAll('[data-ja]').forEach(function (element) {
-    if (!element.dataset.es) {
-      element.dataset.es = element.innerHTML;
-    }
-    element.innerHTML = language === 'ja' ? element.dataset.ja : element.dataset.es;
-  });
-
-  document.querySelectorAll('[data-ja-ph]').forEach(function (element) {
-    if (!element.dataset.esPh) {
-      element.dataset.esPh = element.placeholder;
-    }
-    element.placeholder = language === 'ja' ? element.dataset.jaPh : element.dataset.esPh;
-  });
-
-  langToggle.textContent = language === 'ja' ? 'ES' : '日本語';
-  document.documentElement.lang = language === 'ja' ? 'ja' : 'es';
-  document.body.classList.toggle('japanese', language === 'ja');
-
+// Language: things that are not in the HTML
+function updateLanguage() {
+  formLanguage.value = language;
   if (typedCount > 0) {
     typedCount = PHRASES[language].length;
     typedText.textContent = PHRASES[language];
   }
-
-  try {
-    localStorage.setItem('language', language);
-  } catch (error) {
-    // storage is blocked, the language just will not be remembered
-  }
 }
 
-langToggle.addEventListener('click', function () {
-  setLanguage(language === 'es' ? 'ja' : 'es');
-});
-
-try {
-  if (localStorage.getItem('language') === 'ja') {
-    setLanguage('ja');
-  }
-} catch (error) {
-  // storage is blocked
-}
+document.addEventListener('language-changed', updateLanguage);
+updateLanguage();
 
 // Typing effect in the hero
 function typeNext() {
@@ -301,7 +269,7 @@ document.addEventListener('keydown', function (event) {
 function saveDraft() {
   const draft = {};
   new FormData(quoteForm).forEach(function (value, name) {
-    if (!name.startsWith('_')) {
+    if (!name.startsWith('_') && name !== formLanguage.name) {
       draft[name] = value;
     }
   });

@@ -108,21 +108,36 @@ nav ul a:hover::after {
   width: 100%;
 }
 
-#lang-toggle {
-  background: none;
+.languages {
+  display: flex;
   border: 2px solid var(--pink);
+}
+
+.languages button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
   color: var(--pink);
-  padding: 8px 12px;
   font-family: 'DotGothic16', 'Press Start 2P', monospace;
   font-size: 14px;
   cursor: pointer;
   transition: 0.2s;
 }
 
-#lang-toggle:hover {
+.languages button + button {
+  border-left: 2px solid var(--pink);
+}
+
+.languages button:hover {
+  background: rgba(255, 46, 99, 0.2);
+}
+
+.languages button[aria-pressed="true"] {
   background: var(--pink);
   color: var(--bg);
-  box-shadow: 0 0 14px var(--pink);
 }
 
 body.japanese {
@@ -1112,6 +1127,28 @@ nav ul a.active {
 
 nav ul a.active::after {
   width: 100%;
+}
+
+/* Tablets: less space between the links, so the languages fit */
+@media (min-width: 861px) and (max-width: 960px) {
+  nav,
+  nav.scrolled {
+    padding-inline: 20px;
+  }
+
+  nav ul {
+    gap: 14px;
+  }
+
+  nav ul a {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 860px) {
+  nav ul {
+    display: none;
+  }
 }
 
 /* Social icons in the hero corner */
