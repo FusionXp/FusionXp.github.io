@@ -23,7 +23,7 @@ body {
   font-family: 'Noto Sans JP', sans-serif;
   line-height: 1.7;
   text-align: center;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 a {
@@ -55,7 +55,8 @@ a {
 
 .lost {
   position: relative;
-  max-width: 520px;
+  width: 100%;
+  max-width: 760px;
 }
 
 .logo {
@@ -83,13 +84,7 @@ h1 {
   color: var(--cyan);
 }
 
-.jp {
-  color: var(--muted);
-  letter-spacing: 4px;
-  margin-bottom: 14px;
-}
-
-p {
+.lost > p:not(.code) {
   color: var(--muted);
   margin-bottom: 32px;
 }
@@ -119,5 +114,54 @@ a:focus-visible {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.languages {
+  display: flex;
+  border: 2px solid var(--pink);
+}
+
+.languages button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  color: var(--pink);
+  font-family: 'DotGothic16', 'Press Start 2P', monospace;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.languages button + button {
+  border-left: 2px solid var(--pink);
+}
+
+.languages button:hover {
+  background: rgba(255, 46, 99, 0.2);
+}
+
+.languages button[aria-pressed="true"] {
+  background: var(--pink);
+  color: var(--bg);
+}
+
+body > .languages {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 1;
+}
+
+.lost .ronin-game {
+  margin-block: 24px 32px;
+}
+
+@media (max-width: 700px) {
+  .lost {
+    padding-top: 56px;
   }
 }

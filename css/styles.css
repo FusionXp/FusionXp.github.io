@@ -1129,8 +1129,15 @@ nav ul a.active::after {
   width: 100%;
 }
 
+.play-text {
+  max-width: 620px;
+  margin: -20px auto 36px;
+  text-align: center;
+  color: var(--text-soft);
+}
+
 /* Tablets: less space between the links, so the languages fit */
-@media (min-width: 861px) and (max-width: 960px) {
+@media (min-width: 961px) and (max-width: 1080px) {
   nav,
   nav.scrolled {
     padding-inline: 20px;
@@ -1145,7 +1152,7 @@ nav ul a.active::after {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   nav ul {
     display: none;
   }

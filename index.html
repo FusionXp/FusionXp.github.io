@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/game.css">
   <script src="js/boot.js"></script>
 </head>
 <body>
@@ -36,6 +37,7 @@
       <li><a href="#story" data-en="Story" data-ja="物語">Historia</a></li>
       <li><a href="#skills" data-en="Skills" data-ja="スキル">Habilidades</a></li>
       <li><a href="#projects" data-en="Projects" data-ja="作品">Proyectos</a></li>
+      <li><a href="#play" data-en="Play" data-ja="遊ぶ">Jugar</a></li>
       <li><a href="#services" data-en="Services" data-ja="サービス">Servicios</a></li>
       <li><a href="#journey" data-en="Journey" data-ja="歩み">Camino</a></li>
       <li><a href="#dreams" data-en="Dreams" data-ja="夢">Sueños</a></li>
@@ -58,6 +60,7 @@
     <p class="subtitle"><span id="typed-text"></span><span class="cursor">_</span></p>
     <p class="hero-jp" data-ja="mono o tsukuru no ga daisuki desu">ものを作るのが大好きです</p>
     <div class="button-row">
+      <a href="#play" class="btn pink" data-en="▶ Play" data-ja="▶ 遊ぶ">▶ Jugar</a>
       <a href="#contact" class="btn" data-en="Get in touch" data-ja="連絡する">Contáctame</a>
     </div>
     <ul class="socials">
@@ -252,6 +255,17 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="section-title reveal">
+      <span class="title-jp" data-ja="asobi">遊び</span>
+      <h2 data-en="My mini-game" data-ja="ミニゲーム">Mi minijuego</h2>
+    </div>
+    <p class="play-text reveal" data-en="Made with plain JavaScript, no libraries and no images: the pixel art and the music are pure code. What rank can you reach?" data-ja="JavaScriptだけで作りました。ライブラリも画像も使わず、ドット絵も音楽もすべてコードです。どの位まで行けますか？">Hecho con JavaScript puro, sin librerías ni imágenes: el pixel art y la música son código. ¿Hasta qué rango llegas?</p>
+    <div class="ronin-game" id="ronin-game">
+      <noscript>El juego necesita JavaScript.</noscript>
     </div>
   </section>
 
@@ -470,6 +484,7 @@
 
   <script src="js/language.js"></script>
   <script src="js/main.js"></script>
+  <script type="module" src="js/game/start.js"></script>
 
 </body>
 </html>

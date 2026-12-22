@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0b14">
   <title>404 | FusionXp</title>
@@ -12,17 +12,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/404.css">
+  <link rel="stylesheet" href="/css/game.css">
 </head>
 <body>
   <div class="grid-floor" aria-hidden="true"></div>
+  <div class="languages" role="group" aria-label="Idioma" data-en-label="Language" data-ja-label="言語">
+    <button type="button" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+    <button type="button" data-lang="ja" lang="ja" aria-pressed="false" aria-label="日本語">日本語</button>
+  </div>
   <main class="lost">
     <a href="/" class="logo">Fusion<span>Xp</span></a>
     <p class="code">404</p>
-    <h1>Esta página no existe</h1>
-    <p class="jp" lang="ja">ページが見つかりません</p>
-    <p>La dirección que escribiste no está en mi portafolio. Puede que tenga un error o que ya no exista.</p>
-    <p lang="en">This page doesn't exist. The address may have a typo.</p>
-    <a href="/" class="btn">Volver al inicio · Back home</a>
+    <h1 data-en="This page doesn't exist" data-ja="ページが見つかりません">Esta página no existe</h1>
+    <p data-en="The ronin got lost too. Play a round before you go back." data-ja="浪人も道に迷ったようです。戻る前に、ひと勝負どうぞ。">El ronin también se perdió. Juega una partida antes de volver.</p>
+    <div class="ronin-game" id="ronin-game"></div>
+    <a href="/" class="btn" data-en="Back to the start" data-ja="トップに戻る">Volver al inicio</a>
   </main>
+  <script src="/js/language.js"></script>
+  <script type="module" src="/js/game/start.js"></script>
 </body>
 </html>

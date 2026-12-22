@@ -1,0 +1,295 @@
+/* Sakura Ronin, used by the main page and by the 404 page */
+/* never taller than the window, so the whole game is always visible */
+.ronin-game {
+  max-width: min(960px, max(280px, (100vh - 130px) * 16 / 9));
+  margin: 0 auto;
+  scroll-margin-top: 80px;
+}
+
+.game-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 3px solid var(--cyan);
+  box-shadow: 8px 8px 0 var(--pink), 0 0 40px rgba(0, 240, 255, 0.2);
+  background: #120d2b;
+}
+
+.is-narrow .game-screen {
+  aspect-ratio: 4 / 3;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+[data-mode="playing"] .game-canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ---------- score bar ---------- */
+.game-bar {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  font-family: var(--font-pixel);
+  font-size: clamp(9px, 1.5vw, 14px);
+  color: #fff;
+  text-shadow: 2px 2px 0 #0b0b14;
+  pointer-events: none;
+}
+
+[data-mode="start"] .game-bar span,
+[data-mode="start"] .game-icon:first-of-type,
+[data-mode="paused"] .game-icon:first-of-type,
+[data-mode="over"] .game-bar span,
+[data-mode="over"] .game-icon:first-of-type {
+  visibility: hidden;
+}
+
+.game-combo {
+  color: #ffd166;
+}
+
+.game-record {
+  color: #ffc9d6;
+}
+
+.game-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: rgba(11, 11, 20, 0.6);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.game-icon:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.game-icon.is-off {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.game-hint {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: clamp(11px, 2vw, 18px);
+  line-height: 1.5;
+  color: #fff;
+  text-shadow: 2px 2px 0 #0b0b14, 0 0 14px #0b0b14;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.game-hint.show {
+  opacity: 1;
+}
+
+/* ---------- start, pause and end ---------- */
+.game-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.4vw, 14px);
+  padding: 16px clamp(16px, 6vw, 80px);
+  text-align: center;
+  background: rgba(11, 11, 20, 0.62);
+  color: #fff;
+}
+
+.game-panel[hidden] {
+  display: none;
+}
+
+.game-panel p,
+.game-panel h3 {
+  margin: 0;
+}
+
+.game-kanji {
+  font-size: clamp(30px, 6vw, 60px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #ffb7c5;
+  text-shadow: 3px 3px 0 #0b0b14;
+}
+
+.game-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(13px, 2.4vw, 22px);
+  color: var(--cyan);
+  text-shadow: 2px 2px 0 #0b0b14;
+}
+
+.game-panel .btn {
+  min-height: 44px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.game-panel .btn.pink {
+  border: 2px solid var(--pink);
+  background: var(--pink);
+  color: #0b0b14;
+}
+
+.game-panel .btn:disabled {
+  opacity: 0.5;
+}
+
+.game-goal,
+.game-keys,
+.game-touch-text {
+  max-width: 54ch;
+  font-size: clamp(12px, 1.6vw, 15px);
+  line-height: 1.5;
+}
+
+.game-touch-text {
+  display: none;
+}
+
+.game-rank {
+  font-size: clamp(13px, 1.8vw, 17px);
+}
+
+.game-final {
+  font-family: var(--font-pixel);
+  font-size: clamp(22px, 4.4vw, 42px);
+  color: var(--cyan);
+}
+
+.game-final-record.is-new {
+  color: #ffd166;
+  font-weight: 700;
+}
+
+.game-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ---------- touch ---------- */
+.game-pads {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.game-pad {
+  min-height: 76px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.game-pad:last-child {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.game-pad:active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (hover: none) {
+  .game-pads {
+    display: grid;
+  }
+
+  .game-keys {
+    display: none;
+  }
+
+  .game-touch-text {
+    display: block;
+  }
+}
+
+/* a phone lying down: tapping the game is enough, the big buttons do not fit */
+@media (hover: none) and (max-height: 480px) {
+  .game-pads {
+    display: none;
+  }
+}
+
+.is-narrow .game-panel {
+  gap: 4px;
+  padding: 6px 14px;
+}
+
+.is-narrow .game-panel p {
+  line-height: 1.35;
+}
+
+.is-narrow .game-buttons {
+  margin-top: 4px;
+}
+
+.is-narrow .game-panel .btn {
+  padding: 10px 16px;
+}
+
+.is-narrow .game-bar {
+  gap: 8px;
+  padding: 6px;
+}
+
+.is-narrow .game-record {
+  display: none;
+}
+
+/* the "back to top" button would be under the thumb */
+body:has([data-mode="playing"]) #back-to-top {
+  display: none;
+}
+
+.game-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

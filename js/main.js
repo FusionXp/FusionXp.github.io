@@ -1,10 +1,11 @@
 // Settings
-const ROUTES = ['home', 'story', 'skills', 'projects', 'services', 'journey', 'dreams', 'contact'];
+const ROUTES = ['home', 'story', 'skills', 'projects', 'play', 'services', 'journey', 'dreams', 'contact'];
 const OLD_ROUTES = new Map([
   ['inicio', 'home'],
   ['historia', 'story'],
   ['habilidades', 'skills'],
   ['proyectos', 'projects'],
+  ['jugar', 'play'],
   ['servicios', 'services'],
   ['camino', 'journey'],
   ['suenos', 'dreams'],

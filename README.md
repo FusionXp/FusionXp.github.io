@@ -13,10 +13,12 @@ devlog/index.html   Development log
 css/styles.css      Styles of the main page (colors and fonts are CSS variables)
 css/devlog.css      Styles of the devlog
 css/404.css         Styles of the 404 page
+css/game.css        Styles of the mini-game
 js/boot.js          Adds the "js" class to <html> before the first paint
-js/language.js      Language buttons, shared by the main page and the devlog
+js/language.js      Language buttons, shared by all the pages
 js/main.js          Behavior of the main page
 js/devlog.js        Project filter of the devlog
+js/game/            Sakura Ronin, the mini-game of the main page and the 404 page
 img/                Images (covers of the project cards are SVG, JPG or PNG; cover-*-phone.jpg is for small screens)
 comanda/            Comanda, ordering system (its own README, tests and database)
 agenda/             Agenda, appointment booking (its own README, tests and database)
@@ -33,6 +35,27 @@ Each project is a flip card in the `#projects` section of `index.html`: a front 
 
 Current projects: Tradición Gourmet, Backrooms, Kotoba no Mura, Última Marea (an unfinished prototype, linked to its GitHub repository because it has no web page), Comanda and Agenda.
 
+## Mini-game
+
+Sakura Ronin is a small runner: jump over the lanterns, slash the rest, and slash petals in a row to raise the combo. It is plain JavaScript modules, with no libraries, images or sound files.
+
+```
+js/game/start.js     Puts the game in the #ronin-game element
+js/game/game.js      Buttons, keys, touch, pause, score, record and the main loop
+js/game/world.js     Rules only: movement, obstacles, hits and points (no drawing, no page)
+js/game/painter.js   Draws the world, the particles and the effects
+js/game/sprites.js   Pixel art written as text
+js/game/scenery.js   Backgrounds: sunset, night and dawn
+js/game/sound.js     Music and effects made with Web Audio
+js/game/texts.js     Texts in Spanish, English and Japanese, and the ranks
+```
+
+- **Controls:** `Space`, `↑` or `W` jump (twice for a double jump), `X`, `J`, `→` or click slash, `P` or `Escape` pause. On a touch screen the left half jumps and the right half slashes.
+- The keys are used only while a game is running, so they never block the page. The game pauses alone when it leaves the screen or the window loses focus.
+- The record (`ronin-record`) and the sound choice (`ronin-sound`) are kept in `localStorage`. Nothing is sent anywhere.
+- With reduced motion there is no screen shake and the start screen does not move.
+- To change the difficulty, edit the constants at the top of `world.js`.
+
 ## Routes
 
 Each section of the main page has an English address:
@@ -43,6 +66,7 @@ Each section of the main page has an English address:
 | Story      | `#story`    |
 | Skills     | `#skills`   |
 | Projects   | `#projects` |
+| Mini-game  | `#play`     |
 | Services   | `#services` |
 | Journey    | `#journey`  |
 | Dreams     | `#dreams`   |
@@ -52,7 +76,7 @@ How routes are protected (`js/main.js`):
 
 - Only the addresses in the table are valid. Any other one (`#anything`) is removed from the URL, the page goes back to the top and a short message is shown.
 - Old Spanish addresses (`#suenos`, `#contacto`, ...) are translated to the new ones, so old shared links keep working.
-- Paths that do not exist (`/anything`) are answered by `404.html`.
+- Paths that do not exist (`/anything`) are answered by `404.html`, which also has the mini-game.
 - Only two query values are accepted: `?sent=yes`, sent back by the contact form service, and `?lang=es`, `?lang=en` or `?lang=ja`. Any other value is ignored.
 
 ## Security
