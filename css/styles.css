@@ -541,7 +541,7 @@ section {
 }
 
 .cover-backrooms {
-  background: url(../img/backrooms.jpg) 15% center / cover, linear-gradient(135deg, #8a7f3d, #3d3a1c);
+  background: url(../img/cover-backrooms.jpg) center / cover, linear-gradient(135deg, #8a7f3d, #3d3a1c);
 }
 
 .cover-kotoba {
@@ -1224,6 +1224,10 @@ button:focus-visible,
 }
 
 @media (max-width: 700px) {
+  .cover-backrooms {
+    background-image: url(../img/cover-backrooms-phone.jpg), linear-gradient(135deg, #8a7f3d, #3d3a1c);
+  }
+
   .cover-marea {
     background-image: url(../img/cover-marea-phone.jpg), linear-gradient(180deg, #0d1b2a, #e07a5f);
   }
